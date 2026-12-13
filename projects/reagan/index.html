@@ -29,7 +29,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -49,7 +103,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-49cbb10733911a5c047dfe6d98d81648.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -180,10 +234,20 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#project-overview" id="toc-project-overview" class="nav-link active" data-scroll-target="#project-overview">Project Overview</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the Data</a></li>
+  <li><a href="#the-process" id="toc-the-process" class="nav-link" data-scroll-target="#the-process">The Process</a>
   <ul class="collapse">
-  <li><a href="#components" id="toc-components" class="nav-link" data-scroll-target="#components">Components</a></li>
+  <li><a href="#data-cleaning-preprocessing" id="toc-data-cleaning-preprocessing" class="nav-link" data-scroll-target="#data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</a></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a></li>
   </ul></li>
+  <li><a href="#the-results" id="toc-the-results" class="nav-link" data-scroll-target="#the-results">The Results</a>
+  <ul class="collapse">
+  <li><a href="#result-1-educational-asirations-did-not-always-match-expections" id="toc-result-1-educational-asirations-did-not-always-match-expections" class="nav-link" data-scroll-target="#result-1-educational-asirations-did-not-always-match-expections">Result 1: Educational asirations did not always match expections</a></li>
+  <li><a href="#result-2-percepstions-of-success-and-educational-expectations" id="toc-result-2-percepstions-of-success-and-educational-expectations" class="nav-link" data-scroll-target="#result-2-percepstions-of-success-and-educational-expectations">Result 2: Percepstions of Success and Educational Expectations</a></li>
+  <li><a href="#result-3-young-people-either-felt-their-entire-story-was-heard-or-none-at-all" id="toc-result-3-young-people-either-felt-their-entire-story-was-heard-or-none-at-all" class="nav-link" data-scroll-target="#result-3-young-people-either-felt-their-entire-story-was-heard-or-none-at-all">Result 3: Young people either felt their entire story was heard or none at all</a></li>
+  </ul></li>
+  <li><a href="#how-to-understand-these-results" id="toc-how-to-understand-these-results" class="nav-link" data-scroll-target="#how-to-understand-these-results">How to understand these results</a></li>
   </ul>
 </nav>
     </div>
@@ -231,24 +295,270 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="project-overview" class="level2">
-<h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
-<p>This project explores how young people involved in the criminal justice system view themselves, their futures, and their experiences with the system. I am particularly interested in the distinction between being treated as a child and being treated as an adult, and how demographics influence this distinction.</p>
-<p>Using survey data from the Pathways to Desistance study, I will examine young people’s educational aspirations, expectations for success, and perceptions of fairness when interacting with police and judges. I want to understand whether young people feel heard and respected by the justice system, how they imagine their futures, and whether their experiences are connected to their expectations for success.</p>
-<p>I also plan to interview my father’s friend, who was charged as an adult at 17, to learn how this experience affected his identity and outlook on life. Through all of this, I hope to look beyond how society labels young offenders and better understand their perspectives as young people navigating a system that can shape their futures. I will present my findings through a report that a combination of data visualizations, personal stories, and my outside sources</p>
-<section id="components" class="level3">
-<h3 class="anchored" data-anchor-id="components">Components</h3>
-<ul>
-<li><a href="../../projects/reagan/research-plan.html">Research Plan</a></li>
-<li><a href="../../projects/reagan/stage2.html">Exploratory Data Analysis</a></li>
-<li><a href="../../projects/reagan/stage2-writing.html">Initial draft writing &amp; reflection</a></li>
-</ul>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Young people involved in the criminal justice system are often discussed in terms of their offenses, the risks they pose, and the consequences they should face. However, these conversations do not always consider how young people understand themselves, their futures, or their experiences with the institutions responsible for them. Research on the treatment of children in the justice system has highlighted how young people can be perceived as more mature and culpable than they actually are, particularly through racial stereotypes and adultification <span class="citation" data-cites="goff2014 rattan2012">(<a href="#ref-goff2014" role="doc-biblioref">Goff et al. 2014</a>; <a href="#ref-rattan2012" role="doc-biblioref">Rattan et al. 2012</a>)</span>. Other accounts, including Catherine Jones’s experience of being incarcerated in an adult prison after being charged with a crime at thirteen, illustrate the lasting consequences of treating children as adults <span class="citation" data-cites="jones2020">(<a href="#ref-jones2020" role="doc-biblioref">Jones 2020</a>)</span>. Research has also documented the extensive histories of trauma among people incarcerated for crimes committed as minors <span class="citation" data-cites="tiano2026">(<a href="#ref-tiano2026" role="doc-biblioref">Tiano 2026</a>)</span>. Building on this literature, this project shifts the focus from how the justice system classifies young people to how young people experience it. Using data from the <em>Pathways to Desistance</em> study, I explore how participants view their educational opportunities, think about their futures, and perceive their treatment by police officers and judges.</p>
+<div class="callout callout-style-default callout-important callout-empty-content callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>This project look at how young people involved in the juvenile justice system viewed their educational futures, perceived opportunities for success, and experiences with police and judges. Overall, the findings reveal a gap between educational aspirations and expectations, alongside concerns about whether young people felt heard and treated fairly by the institutions they encountered.
+</div>
+</div>
+<div class="callout-body-container callout-body">
+
+</div>
+</div>
+</section>
+<section id="about-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-data">About the Data</h2>
+<p>This project uses data from the Research on Pathways to Desistance study, which followed young people involved in the juvenile justice system in Maricopa County, Arizona, and Philadelphia County, Pennsylvania, between 2000 and 2010. The data contains 1,354 observations with varying numbers of columns/interview questions between each dataset. The Procedural Justice dataset contains 1,335. The other datasets include Perceptions of Success (189 variables), Motivation to Succeed (144 variables), Education Baseline (107 variables), and Education Followup (931).</p>
+</section>
+<section id="the-process" class="level2">
+<h2 class="anchored" data-anchor-id="the-process">The Process</h2>
+<section id="data-cleaning-preprocessing" class="level3">
+<h3 class="anchored" data-anchor-id="data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</h3>
+<p>Many responses were recorded numerically rather than as written categories, so to make the results easier to interpret, I used the code book to map numerical responses to their corresponding labels. I mapped the educational aspiration response 2, 4, 5 to categories “Graduate high school,” “Graduate college,” and “Graduate/professional school.”</p>
+<p>Lastly, some variables contain special numerical codes, such as -9 for “Don’t Know,” while other codes indicate that a question was skipped. When calculating percentages, I focused on valid responses to the individual questions and included how many missing/I don’t know responses there were.</p>
+</section>
+<section id="exploratory-data-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h3>
+<p>My initial exploration began with the future orientation dataset. I wanted to understand whether participants regularly thought about their futures and whether their responses changed across interviews. I examined the question asking whether participants thought about how things might be in the future. The most common response was generally “Always true” across the first five interview waves, although “Often true” was slightly more common in the second interview. Since the responses did not show a particularly dramatic change, I decided to focus more closely on educational aspirations and expectations.</p>
+<div id="d5a41f98" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pyprojroot <span class="im">import</span> here <span class="co"># this helps us navigate tricky path stuff between local runs and quarto builds</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="15df4fec" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the data using here() with the path from the project root</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>file_path_perceptions_success <span class="op">=</span> here(<span class="st">"projects/reagan/ICPSR_36800/DS0040/36800-0040-Data.tsv"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>file_path_procedural_justice <span class="op">=</span> here(<span class="st">"projects/reagan/ICPSR_36800/DS0042/36800-0042-Data.tsv"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>file_path_motivation_succeed <span class="op">=</span> here(<span class="st">"projects/reagan/ICPSR_36800/DS0031/36800-0031-Data.tsv"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>perceptions_success <span class="op">=</span> pd.read_csv(file_path_perceptions_success, sep <span class="op">=</span> <span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>procedural_justice <span class="op">=</span> pd.read_csv(file_path_procedural_justice, sep <span class="op">=</span> <span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>motivation_succeed <span class="op">=</span> pd.read_csv(file_path_motivation_succeed, sep<span class="op">=</span><span class="st">'</span><span class="ch">\t</span><span class="st">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="eda-1-educational-aspirations-over-time" class="level4">
+<h4 class="anchored" data-anchor-id="eda-1-educational-aspirations-over-time">EDA 1: Educational Aspirations Over Time</h4>
+<div id="af7d9190" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-4-output-1.png" width="1047" height="572" class="figure-img"></p>
+<figcaption>Educational Aspirations Over Time</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Baseline valid responses: 1351
+Baseline missing responses: 3
+Follow-up valid responses: 1177
+Follow-up missing responses: 177</code></pre>
+</div>
+</div>
+<p>::: {#d7f80807 .cell execution_count=4}</p>
+<p>::: {.cell-output .cell-output-stdout} ``` Numberof participants per response: S0SCH46 4 633 2 385 3 184 5 133 1 16 -9 3 Name: count, dtype: int64</p>
+<p>Percentageof participants per response: S0SCH46 4 46.75 2 28.43 3 13.59 5 9.82 1 1.18 -9 0.22 Name: count, dtype: float64 Numberof participants per response: S9SCH_SCH46 4 456 3 333 2 250 -201 175 5 104 1 34 -9 2 Name: count, dtype: int64</p>
+<p>Percentageof participants per response: S9SCH_SCH46 4 33.68 3 24.59 2 18.46 -201 12.92 5 7.68 1 2.51 -9 0.15 Name: count, dtype: float64 ``` ::: :::</p>
+<div id="23812df0" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How far they think they will go first interview</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> motivation_succeed[<span class="st">'S0SCH47'</span>].value_counts()</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the total number of responses</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>total_rows <span class="op">=</span> motivation_succeed[<span class="st">'S0SCH47'</span>].count()</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the percentage for each response</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>response_percentages <span class="op">=</span> response_counts <span class="op">/</span> total_rows <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Number of participants per response:"</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(response_counts)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Percentage of participants per response:"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(response_percentages.<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># How far they think they'll go last interview</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> motivation_succeed[<span class="st">'S9SCH_SCH47'</span>].value_counts()</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the total number of responses</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>total_rows <span class="op">=</span> motivation_succeed[<span class="st">'S9SCH_SCH47'</span>].count()</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the percentage for each response</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>response_percentages <span class="op">=</span> response_counts <span class="op">/</span> total_rows <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Number of participants per response:"</span>)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(response_counts)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Percentage of participants per response:"</span>)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(response_percentages.<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Number of participants per response:
+S0SCH47
+ 2    479
+ 4    463
+ 3    232
+ 5     94
+ 1     73
+-9     13
+Name: count, dtype: int64
+
+Percentage of participants per response:
+S0SCH47
+ 2    35.38
+ 4    34.19
+ 3    17.13
+ 5     6.94
+ 1     5.39
+-9     0.96
+Name: count, dtype: float64
+Number of participants per response:
+S9SCH_SCH47
+ 4      371
+ 3      366
+ 2      299
+-201    175
+ 5       73
+ 1       64
+-9        6
+Name: count, dtype: int64
+
+Percentage of participants per response:
+S9SCH_SCH47
+ 4      27.40
+ 3      27.03
+ 2      22.08
+-201    12.92
+ 5       5.39
+ 1       4.73
+-9       0.44
+Name: count, dtype: float64</code></pre>
+</div>
+</div>
+<p>The proportion of participants who wanted to graduate from college decreased from 46.75% in the first interview to 33.68% in the last. Similarly, the proportion who expected to graduate from college decreased from 34.19% to 27.40%. However, the number of participants responding to the questions also changed across interviews. In the first interview, 3 said “I don’t know” to the question about how far they’d like to go, and the last interview 2 said they didn’t know, with 175 (12.92%) missing followup responses.</p>
+</section>
+<section id="eda-2-participants-perceptions-of-opportunities-and-barries-to-success" class="level4">
+<h4 class="anchored" data-anchor-id="eda-2-participants-perceptions-of-opportunities-and-barries-to-success">EDA 2: Participants perceptions of opportunities and barries to success</h4>
+<div id="1ec8f5d8" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-7-output-1.png" width="1425" height="477" class="figure-img"></p>
+<figcaption>Participant’s Perceptions of Opportunities and Barriers to Success</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>This made me curious as to how these responses changed by the last interview.</p>
+<div id="8a2219f2" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-8-output-1.png" width="1425" height="477" class="figure-img"></p>
+<figcaption>Participant’s Perceptions of Opportunities and Barriers to Success - Final Interview</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>I see the percentage of those who disagreed with the question about how it’s easy to get a job decreased the most than any other response over time. And the percentage who disagreed with the statement their chances at success are not very good increased by ~10% by the last interview.</p>
+<p>Finally, I explored the procedural justice dataset. I wanted to understand whether participants felt they had an opportunity to explain their experiences to the people involved in their cases. I focused on two questions asking how much of their story police officers and judges allowed them to tell. For the police question, 35.67% reported that they were allowed to tell none of their story. For the judge question, 36.93% gave the same response. However, other participants reported being allowed to tell all of their story. These contrasting responses made me interested in exploring how participants perceived their interactions with different parts of the justice system.</p>
+</section>
+<section id="eda-4-feeling-heard-by-police-and-judges" class="level4">
+<h4 class="anchored" data-anchor-id="eda-4-feeling-heard-by-police-and-judges">EDA 4: Feeling heard by police and judges</h4>
+<div id="420ce46b" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-9-output-1.png" width="743" height="579" class="figure-img"></p>
+<figcaption>How Much of Their Story Participants Felt They Could Tell</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="the-results" class="level2">
+<h2 class="anchored" data-anchor-id="the-results">The Results</h2>
+<section id="result-1-educational-asirations-did-not-always-match-expections" class="level3">
+<h3 class="anchored" data-anchor-id="result-1-educational-asirations-did-not-always-match-expections">Result 1: Educational asirations did not always match expections</h3>
+<p>What participants wanted to achieve compared with what they thought they would achieve.</p>
+<div id="7f745ef0" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-10-output-1.png" width="1092" height="725" class="figure-img"></p>
+<figcaption>Educational Aspirations Compared With Expectations</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The results show that the most common combination was participants who both wanted and expected to graduate from college, with 419 participants selecting this combination. The second most common combination was participants who both wanted and expected to graduate from high school, with 311 participants. Another 139 participants both wanted and expected to attend a business, technical, or junior college.</p>
+<p>However, not all participants expected to achieve the same level of education they aspired to. 124 participants wanted to graduate from college but expected to graduate from high school. Another 67 wanted to graduate from college but expected to attend a business, technical, or junior college.</p>
+<p>Although many participants expected to achieve their desired educational level, others anticipated falling short of their goals.</p>
+</section>
+<section id="result-2-percepstions-of-success-and-educational-expectations" class="level3">
+<h3 class="anchored" data-anchor-id="result-2-percepstions-of-success-and-educational-expectations">Result 2: Percepstions of Success and Educational Expectations</h3>
+<div id="060b2c4c" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-11-output-1.png" width="1042" height="651" class="figure-img"></p>
+<figcaption>Perceptions of Success and Educational Expectations</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The results show differences in educational expectations across participants who held different perceptions of their chances of success. Among participants who strongly disagreed that their chances of getting ahead were not very good, 44.1% expected to graduate from college. 38.2% of participants who disagreed with the statement expected to graduate from college.</p>
+<p>In contrast, among participants who strongly agreed that their chances of getting ahead were not very good, 36.4% still expected to graduate from college. However, among those who agreed with the statement, 54% expected to graduate from high school.</p>
+<p>These findings suggest that participants’ perceptions of their chances of success were associated with differences in their educational expectations. However, even among participants who viewed their chances of success negatively, some maintained expectations of graduating from college. Why did the participants feel these way?</p>
+</section>
+<section id="result-3-young-people-either-felt-their-entire-story-was-heard-or-none-at-all" class="level3">
+<h3 class="anchored" data-anchor-id="result-3-young-people-either-felt-their-entire-story-was-heard-or-none-at-all">Result 3: Young people either felt their entire story was heard or none at all</h3>
+<div id="01ac7c02" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-12-output-1.png" width="797" height="525" class="figure-img"></p>
+<figcaption>Participants’ Perceptions of Being Heard by Police and Judges</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Among participants who reported that police allowed them to tell none of their story, 52.7% also reported that judges allowed them to tell none of their story. This was the most common combination in that row.</p>
+<p>However, among participants who reported that police allowed them to tell some of their story, 35.6% said judges allowed them to tell none of their story. Similarly, among participants who said police allowed them to tell most of their story, 29.1% reported that judges allowed them to tell none of their story. Even among participants who said police allowed them to tell all of their story, 26.6% reported that judges allowed them to tell none of their story.</p>
+<p>At the same time, 43.6% of participants who said police allowed them to tell all of their story also reported that judges allowed them to tell all of their story.</p>
+<p>These findings suggest that juvenile’s experiences of being heard were not necessarily consistent across different parts of the justice system. Some participants felt they had opportunities to share their perspectives with police but not with judges, while others reported similar experiences with both.</p>
+<p><em>Note:</em> I know I used heatmaps for all my results, I just kept thinking that was the best way to show interesting findings. Hopefully class will give me more ideas on visualizations I could do</p>
+</section>
+</section>
+<section id="how-to-understand-these-results" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-understand-these-results">How to understand these results</h2>
+<p>The first two results show that young people’s educational expectations were connected to how they viewed their opportunities. Many participants wanted to pursue higher education but did not necessarily expect to achieve it. Those who viewed their chances of success more negatively also tended to report lower educational expectations. This could suggest that it is not enough for young people to have aspirations, they also need access to opportunities and support that make those aspirations feel achievable. How can we achieve this?</p>
+<p>The third result, a substantial number of participants reported that they were not allowed to tell their full stories to police officers or judges. This matters because when young people feel that they cannot express their perspectives, they may experience the legal process as something that happens to them rather than a process in which they have a meaningful voice. How can we make children/juveniles feel more heard in the system?</p>
+<p>Ultimately, the findings point to a gap between the futures young people hope to achieve, the futures they believe are attainable, and the extent to which they feel heard by institutions with authority over their lives. How can we make children in the criminal justice system more hopeful, and more heard? If this survey was expanded to other geographic locations, would we see similar results? Improving outcomes for young people involved in the juvenile justice system requires attention to both their futures and their experiences in the present. Young people need more than opportunities to change their circumstances. They need to believe that a different future is attainable and to have a meaningful voice in the decisions that affect their lives.</p>
+
 
 
 </section>
-</section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-goff2014" class="csl-entry" role="listitem">
+Goff, Phillip Atiba, Matthew Christian Jackson, Brooke Allison Lewis Di Leone, Carmen Marie Culotta, and Natalie Ann DiTomasso. 2014. <span>“The Essence of Innocence: Consequences of Dehumanizing Black Children.”</span> <em>Journal of Personality and Social Psychology</em> 106: 526–45. <a href="https://doi.org/10.1037/a0035663">https://doi.org/10.1037/a0035663</a>.
+</div>
+<div id="ref-jones2020" class="csl-entry" role="listitem">
+Jones, Catherine. 2020. <span>“I Was a Child in an Adult Prison System. Now i Fight for Those, Like Me, Who Deserve a Brighter Future When They’re Released.”</span> In <em>The Appeal</em>. <a href="https://theappeal.org/i-was-a-child-in-an-adult-prison-system-now-i-fight-for-those-like-me-who-deserve-a-brighter-future-when-theyre-released/">https://theappeal.org/i-was-a-child-in-an-adult-prison-system-now-i-fight-for-those-like-me-who-deserve-a-brighter-future-when-theyre-released/</a>.
+</div>
+<div id="ref-rattan2012" class="csl-entry" role="listitem">
+Rattan, Aneeta, Cynthia S. Levine, Carol S. Dweck, and Jennifer L. Eberhardt. 2012. <span>“Race and the Fragility of the Legal Distinction Between Juveniles and Adults.”</span> <em>PLoS ONE</em>, ahead of print, May 23. <a href="https://doi.org/10.1371/journal.pone.0036680">https://doi.org/10.1371/journal.pone.0036680</a>.
+</div>
+<div id="ref-tiano2026" class="csl-entry" role="listitem">
+Tiano, Sara. 2026. <span>“Children Charged as Adults in Justice System Have Overwhelming Histories of Trauma, Researchers Find.”</span> In <em>The Imprint</em>. <a href="https://imprintnews.org/top-stories/children-charged-as-adults-have-histories-of-trauma/270203">https://imprintnews.org/top-stories/children-charged-as-adults-have-histories-of-trauma/270203</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

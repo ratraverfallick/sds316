@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-49cbb10733911a5c047dfe6d98d81648.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -289,7 +289,7 @@ Note
 </section>
 <section id="first-question" class="level2">
 <h2 class="anchored" data-anchor-id="first-question">First Question</h2>
-<div id="aa321952" class="cell" data-execution_count="1">
+<div id="883eeccd" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pyprojroot <span class="im">import</span> here <span class="co"># this helps us navigate tricky path stuff between local runs and quarto builds</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -318,7 +318,7 @@ Note
 <li><p>moral_thinking : measures moral thinking and how young people justify their treatment of others</p></li>
 </ul>
 <p>I’ll start by looking at the future orientation dataset because I want to see how the children’s future perceptions change over time. I’ll start by making sure I understand the columns. From the codebook I know that the columns are organized into different groups representing different time periods, including S0, S1, S2, S3, and S4. I want to understand how these groups are structured before looking more closely at individual responses.</p>
-<div id="5dfc3968" class="cell" data-execution_count="2">
+<div id="eebf73fc" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>future_orientation.columns</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>Index(['CASEID', 'S0FOI127', 'S0FOI128', 'S0FOI129', 'S0FOI130', 'S0FOI131',
@@ -329,7 +329,7 @@ Note
       dtype='str', length=177)</code></pre>
 </div>
 </div>
-<div id="9f06897f" class="cell" data-execution_count="3">
+<div id="91feebb1" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># What variables belong to each time period?</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://docs.python.org/3/builtins/stdtypes.html#str.startswith &lt;- used for this code</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> period <span class="kw">in</span> [<span class="st">'S0'</span>, <span class="st">'S1'</span>, <span class="st">'S2'</span>, <span class="st">'S3'</span>, <span class="st">'S4'</span>]:</span>
@@ -437,7 +437,7 @@ S4FUTURE</code></pre>
 <section id="second-question" class="level1">
 <h1>Second Question</h1>
 <p>What are some of the responses/column values? I found an interesting question in the codebook: S0FOI129: S0 FOI: “I think about how things might be in the future”. Lets look at the common responses to that question in the first time period.</p>
-<div id="8911f81c" class="cell" data-execution_count="4">
+<div id="bf788676" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>future_orientation[<span class="st">'S0FOI129'</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>S0FOI129
@@ -450,7 +450,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Most answered 4: Always true 3: Often true 2: Rarely true. Okay so mostly they are thinking of the future. How does this change over time?</p>
-<div id="d6ad10fa" class="cell" data-execution_count="5">
+<div id="c3bc944a" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># first interview</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>future_orientation[<span class="st">'S0FOI129'</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -464,7 +464,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Majority 4: Always true (542)</p>
-<div id="35d7943f" class="cell" data-execution_count="6">
+<div id="50ea3e98" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># second interview</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>future_orientation[<span class="st">'S1FOI003'</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
@@ -480,7 +480,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>New majority 3: Often true (510) closely followed by 4:Always true (501)</p>
-<div id="bde4c106" class="cell" data-execution_count="7">
+<div id="93862f3c" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># third interview</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>future_orientation[<span class="st">'S2FOI003'</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
@@ -495,7 +495,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Majority 4: Always true</p>
-<div id="f13949a7" class="cell" data-execution_count="8">
+<div id="3e0b48e1" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fourth interview</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>future_orientation[<span class="st">'S3FOI003'</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
@@ -511,7 +511,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Majority 4: Always true</p>
-<div id="7618850b" class="cell" data-execution_count="9">
+<div id="528c0fb2" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fifth interview</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>future_orientation[<span class="st">'S4FOI003'</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
@@ -530,7 +530,7 @@ Name: count, dtype: int64</code></pre>
 <section id="question-three" class="level1">
 <h1>Question Three</h1>
 <p>Let me double check the percentages, as there is missing data.</p>
-<div id="f518ea5f" class="cell" data-execution_count="10">
+<div id="736f29aa" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interview 1</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> future_orientation[<span class="st">'S0FOI129'</span>].value_counts()</span>
@@ -566,7 +566,7 @@ S0FOI129
 Name: count, dtype: float64</code></pre>
 </div>
 </div>
-<div id="32cb2acf" class="cell" data-execution_count="11">
+<div id="2b774872" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interview 2</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> future_orientation[<span class="st">'S1FOI003'</span>].value_counts()</span>
@@ -606,7 +606,7 @@ S1FOI003
 Name: count, dtype: float64</code></pre>
 </div>
 </div>
-<div id="4141ea59" class="cell" data-execution_count="12">
+<div id="07cfd3d2" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interview 3</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> future_orientation[<span class="st">'S2FOI003'</span>].value_counts()</span>
@@ -644,7 +644,7 @@ S2FOI003
 Name: count, dtype: float64</code></pre>
 </div>
 </div>
-<div id="17a2aaf0" class="cell" data-execution_count="13">
+<div id="d366de48" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interview 4</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> future_orientation[<span class="st">'S3FOI003'</span>].value_counts()</span>
@@ -684,7 +684,7 @@ S3FOI003
 Name: count, dtype: float64</code></pre>
 </div>
 </div>
-<div id="963a1a20" class="cell" data-execution_count="14">
+<div id="888f272b" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Interview 5</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> future_orientation[<span class="st">'S4FOI003'</span>].value_counts()</span>
@@ -728,7 +728,7 @@ Name: count, dtype: float64</code></pre>
 <h1>Fourth Question</h1>
 <p>I now want to look at my motivation to succeed dataset to understand how young people in the criminal justice system think about their educational futures and whether their aspirations match their expectations.</p>
 <p>Looking through the codebook, I noticed two questions that seem particularly interesting: how far participants would like to go in school (S0SCH46) and how far they think they will go (S0SCH47)</p>
-<div id="1ca52b01" class="cell" data-execution_count="15">
+<div id="14511944" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count how far they'd like to go</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> motivation_succeed[<span class="st">'S0SCH46'</span>].value_counts()</span>
@@ -767,7 +767,7 @@ Name: count, dtype: float64</code></pre>
 </div>
 </div>
 <p>46.75% would like to graduate from college.</p>
-<div id="ee58d757" class="cell" data-execution_count="16">
+<div id="77981bcf" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How far they think they will go</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> motivation_succeed[<span class="st">'S0SCH47'</span>].value_counts()</span>
@@ -811,7 +811,7 @@ Name: count, dtype: float64</code></pre>
 <h1>Fifth Question</h1>
 <p>I want to see how the answers to how far participants would like to go in school (S0SCH46) and how far they think they will go (S0SCH47) changes over time.</p>
 <p>I already calculated in the first interview 46.75% would like to graduate from college, whereas 35.38% think they’ll graduate high school, and 34% think they’ll get to graduate college. Since there’s 10 interview stages (S0,S1,S2,S3,S4,S5,S6,S7,S8,S9), I’ll simply look at the last (S9) and first (S0) interview questions.</p>
-<div id="207c933c" class="cell" data-execution_count="17">
+<div id="d39a4013" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count how far they'd like to go</span></span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> motivation_succeed[<span class="st">'S0SCH46'</span>].value_counts()</span>
@@ -850,7 +850,7 @@ Name: count, dtype: float64</code></pre>
 </div>
 </div>
 <p>First interview got 46.75% would like to graduate college</p>
-<div id="4a137fb6" class="cell" data-execution_count="18">
+<div id="c3ac155c" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count how far they'd like to go (3rd interview)</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> motivation_succeed[<span class="st">'S9SCH_SCH46'</span>].value_counts()</span>
@@ -891,7 +891,7 @@ Name: count, dtype: float64</code></pre>
 </div>
 </div>
 <p>Whereas last interview had about 33.68% say they’d like to graduate college, but there’s a good amount of missing data.</p>
-<div id="a670df0c" class="cell" data-execution_count="19">
+<div id="8bb07e93" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How far they think they'll go</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> motivation_succeed[<span class="st">'S0SCH47'</span>].value_counts()</span>
@@ -930,7 +930,7 @@ Name: count, dtype: float64</code></pre>
 </div>
 </div>
 <p>First interview 35.38% think they’ll graduate high school, followed by 34.19% think they’ll graduate college.</p>
-<div id="fbf9ab94" class="cell" data-execution_count="20">
+<div id="ead33b20" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How far they think they'll go</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> motivation_succeed[<span class="st">'S9SCH_SCH47'</span>].value_counts()</span>
@@ -977,7 +977,7 @@ Name: count, dtype: float64</code></pre>
 <section id="question-six" class="level1">
 <h1>Question Six</h1>
 <p>I’ve looked at how young people think about their educational futures, and I now want to investigate what they believe makes success possible or difficult. I’ll now look at the perceptions of success dataset.</p>
-<div id="c3916a8e" class="cell" data-execution_count="21">
+<div id="cec5808b" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How important is graduating from college?</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> perceptions_success[<span class="st">'S0OPP02A'</span>].value_counts().sort_index()</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1015,7 +1015,7 @@ Name: count, dtype: float64</code></pre>
 </div>
 </div>
 <p>~47% say very important</p>
-<div id="46c3e635" class="cell" data-execution_count="22">
+<div id="d7ccae8e" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How likely do participants think they are to graduate from college?</span></span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> perceptions_success[<span class="st">'S0OPP02B'</span>].value_counts()</span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1058,7 +1058,7 @@ Name: count, dtype: float64</code></pre>
 <section id="question-seven" class="level1">
 <h1>Question Seven</h1>
 <p>I’d now like to look at this graphically.</p>
-<div id="db74044d" class="cell" data-execution_count="23">
+<div id="5b266606" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How important is graduating from college?</span></span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>perceptions_success[<span class="st">'S0OPP02A'</span>].value_counts().sort_index()</span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="co"># How likely do participants think they are to graduate from college?</span></span>
@@ -1070,7 +1070,7 @@ Name: count, dtype: float64</code></pre>
 <span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>    perceptions_success[<span class="st">'S0OPP02A'</span>],</span>
 <span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>    perceptions_success[<span class="st">'S0OPP02B'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="4f433efc" class="cell" data-execution_count="24">
+<div id="2aa834e6" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>success_ct.plot(kind<span class="op">=</span><span class="st">'bar'</span>, stacked<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), colormap<span class="op">=</span><span class="st">'viridis'</span>)</span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1097,7 +1097,7 @@ Name: count, dtype: float64</code></pre>
 <h1>Question Eight</h1>
 <p>Now I want to look at my procedural justice dataset to hopefully answer the question how do the children view the fairness of the justice system? I believe I can split this into 4 questions 1: did the children believe they were heard? 2: do they believe evidence was considered fairly? 3: were the children treated respectfully? 4: were children’s rights taken seriously?</p>
 <p>For now I’ll focus on the variables S0PROJUS (How much did police let you tell your story) and S0PROJU3 (How much did the judge let you tell your story) to answer part 1: did the children believe they were heard?</p>
-<div id="bcbf9def" class="cell" data-execution_count="25">
+<div id="0bcedfdf" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Police: how much were participants allowed to tell their story?</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> procedural_justice[<span class="st">'S0PROJUS'</span>].value_counts()</span>
@@ -1134,7 +1134,7 @@ Name: count, dtype: float64</code></pre>
 </div>
 </div>
 <p>35.67% felt they were allowed to tell (4) none of their story, followed by (1) all of their story. Interesting constrast there.</p>
-<div id="e63b426d" class="cell" data-execution_count="26">
+<div id="180bb0d6" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Judge: how much were participants allowed to tell their story?</span></span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> procedural_justice[<span class="st">'S0PROJU3'</span>].value_counts()</span>

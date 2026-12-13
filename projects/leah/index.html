@@ -29,7 +29,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -49,7 +68,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-49cbb10733911a5c047dfe6d98d81648.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -180,10 +199,20 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#project-overview" id="toc-project-overview" class="nav-link active" data-scroll-target="#project-overview">Project Overview</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the Data</a></li>
+  <li><a href="#the-process" id="toc-the-process" class="nav-link" data-scroll-target="#the-process">The Process</a>
   <ul class="collapse">
-  <li><a href="#components" id="toc-components" class="nav-link" data-scroll-target="#components">Components</a></li>
+  <li><a href="#data-cleaning-preprocessing" id="toc-data-cleaning-preprocessing" class="nav-link" data-scroll-target="#data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</a></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a></li>
   </ul></li>
+  <li><a href="#the-results" id="toc-the-results" class="nav-link" data-scroll-target="#the-results">The Results</a>
+  <ul class="collapse">
+  <li><a href="#california" id="toc-california" class="nav-link" data-scroll-target="#california">California</a></li>
+  <li><a href="#map-analysis" id="toc-map-analysis" class="nav-link" data-scroll-target="#map-analysis">Map Analysis</a></li>
+  <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model">Statistical Model</a></li>
+  </ul></li>
+  <li><a href="#how-to-understand-these-results" id="toc-how-to-understand-these-results" class="nav-link" data-scroll-target="#how-to-understand-these-results">How to understand these results</a></li>
   </ul>
 </nav>
     </div>
@@ -196,6 +225,7 @@ ul.task-list li input[type="checkbox"] {
   <div class="quarto-categories">
     <div class="quarto-category">Investigation</div>
     <div class="quarto-category">Supervision</div>
+    <div class="quarto-category">Government Involvement</div>
   </div>
   </div>
 
@@ -230,23 +260,190 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="project-overview" class="level2">
-<h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
-<p>I have chosen to focus my project on the use of Flock cameras in Immigration and Customs Enforcement (ICE) detainment. Flock cameras are are an AI powered national surveilance system. There were very little safeguards initially, with police departments having almost unlimited access to a nationwide database of every person and vehicle recorded. Following some backlash, Flock has instilled some more protections but not enough to make the general public feel safe. In the last two years, Flock cameras have sprung up all over the country. Initially they were advertised as a tool to find stolen cars and missing children. My research will focus on how the Flock system has been abused to find and detain people ICE suspects to be illegal immigrants. Flock has stated they do not have a partnership with ICE however the placement of concentration of cameras tells a different story. I will be exploring the top five states with the msot Flock cameras, but ultimately focusing my attention to California which has the largest number of Flock cameras, as well as the largest number of recorded immigrants.</p>
-<section id="components" class="level3">
-<h3 class="anchored" data-anchor-id="components">Components</h3>
-<ul>
-<li><a href="../../projects/leah/research-plan.html">Research Plan</a></li>
-<li><a href="../../projects/leah/stage2.1.html">Exploratory Data Analysis: Part 1</a></li>
-<li><a href="../../projects/leah/stage2.2.html">Exploratory Data Analysis: Part 2</a></li>
-<li><a href="../../projects/leah/stage2-writing.html">Initial draft writing &amp; reflection</a></li>
-</ul>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This project explores the use of Flock cameras in Immigration and Customs Enforcement (ICE) detainment in California, in addition to the relationship between states immigration population and density of Flock cameras. I am hypothesizing that there is a significant relationship between Flock cameras and state’s immigrant share of its population. Flock cameras are are an AI powered national surveillance system. In the last two years, Flock cameras have sprung up all over the country. My research focuses on how the Flock system has been abused to find and detain people ICE suspects to be illegal immigrants. Reports of increased ICE detainment at The Home Depot and Lowe’s in Southern California lead my research. Rep.&nbsp;Judy Chu and other California representatives wrote a letter to Home Depot and Lowe’s asking for data and clarification on why there has been an influx of ICE activity at their locations. This came up after a man died from being hit by a car while running from ICE agents at a Home Depot <span class="citation" data-cites="chu2026">Chu (<a href="#ref-chu2026" role="doc-biblioref">2026</a>)</span>. Lowe’s and Home Depot are the two top private businesses with Flock cameras on their property. Flock is being criticized for their involvement in ICE detainment, while they are publicly stating there is no relationship with ICE.</p>
+</section>
+<section id="about-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-data">About the Data</h2>
+<p>For this project, I had to use multiple different sources of data to analyze the connections. <span class="citation" data-cites="finding-flock2026"> (<a href="#ref-finding-flock2026" role="doc-biblioref">2026</a>)</span> provided three datasets, the amount of Flock cameras per state, private companies with contracts with Flock, and the amount of Flock cameras per city in the United States. These datasets are updated every six hours on their website but I have the most up to date version from November 2026. <span class="citation" data-cites="openstreetmap2024">OpenStreetMap (<a href="#ref-openstreetmap2024" role="doc-biblioref">2024</a>)</span> provided the geocodes for all of the reported Flock cameras in California as of November 2026. All of these datasets rely on the public to report the location of cameras. Two datasets show the immigration distribution, <span class="citation" data-cites="migration-policy-institute">Institute (<a href="#ref-migration-policy-institute" role="doc-biblioref">n.d.</a>)</span> provides the total immigrant share of the population per state from the years 1990, 2000, 2010, 2019, and 2024. However for this project I have only focused on the 2024 share. <span class="citation" data-cites="nih2026">Minority Health and Disparities (<a href="#ref-nih2026" role="doc-biblioref">2026</a>)</span> provided the share of immigrant population for all of the counties in California specifically.</p>
+</section>
+<section id="the-process" class="level2">
+<h2 class="anchored" data-anchor-id="the-process">The Process</h2>
+<section id="data-cleaning-preprocessing" class="level3">
+<h3 class="anchored" data-anchor-id="data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</h3>
+<p>All of the datasets I used were loaded as CSV files. For all of the datasets, the numeric columns were loaded as char columns. I had to change the column types for all of the columns that had numeric values in order to perform analysis and calculations. I did this by using pandas <code>to_numeric()</code> function. I also had to take out the commas and percent signs because numeric columns cannot have characters in them. I used <code>str.replace()</code> to take out the commas and <code>str[:-1]</code> to delete the percent sign that was at the end of each number in the MPI dataset. I knew I was only going to be focusing on the 2024 share of immigrants from the MPI dataset so I created a subset dataframe that only included the the data from 2024, I also took out the first row since that observation represented the entire United States and could interfere with my analysis of each of the states. In order to perform an analysis of the immigration and flock datasets, I created an outer merged dataframe by the <code>"State"</code> column. When creating the maps, I also had to merge the dataframe with the geometry of the maps and the data used to analyze. In my scatterplot of immigrant share of population and flock camera amount, I had to turn the Flock camera scale into the log scale in order to get rid of the cluster and make the scales more digestible.</p>
+</section>
+<section id="exploratory-data-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h3>
+<section id="location-of-cameras" class="level4">
+<h4 class="anchored" data-anchor-id="location-of-cameras">Location of Cameras</h4>
+<p>An analysis of where Flock cameras can be found showed they are located mostly in California and Texas, while the private operators are majority Lowe’s and The Home Depot.</p>
+<div id="2f9414c0" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-stdout">
+<pre><code>         State  Flock Cameras
+4   California          15636
+43       Texas          12181
+9      Florida           6898
+10     Georgia           6475
+13    Illinois           5573</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-4-output-2.png" width="611" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>I sorted the dataset in descending order of number of cameras and found the top three operators using <code>head(3)</code></p>
+<div id="6da4be6d" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-5-output-1.png" width="602" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Lowe’s and Home Depot are known spots for immigrant workers to try and find work for the day. This led me to explore the relationship between states with large immigrant populations and the most flock cameras.</p>
+<p>The top five states in order are California, Texas, Florida, Georgia, and Illinois. I then wanted to find out what each of these states immigrant population looked like.</p>
+</section>
+<section id="immigration-population" class="level4">
+<h4 class="anchored" data-anchor-id="immigration-population">Immigration Population</h4>
+<p>First looking at the entire US, this regression plot shows the positive relationship between the amount of Flock cameras in a state and that states immigrate population share.</p>
+<div id="eadee390" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-6-output-1.png" width="701" height="455" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>I then found the average share of total population per state in the United States.</p>
+<div id="4ef8a67c" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-stdout">
+<pre><code>Average Immigrant Share of Population Per State: 10.413725490196079</code></pre>
+</div>
+</div>
+<p>Now we can see the immigrant share for each of the states with the most Flock cameras:</p>
+<div id="050e86e5" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-stdout">
+<pre><code>Immigrant Share of Total Population
+California: 27.6 %
+Texas: 18.4 %
+Florida: 23.1 %
+Georgia: 11.9 %
+Illinois: 15.4 %</code></pre>
+</div>
+</div>
+<p>California has a much larger share than the rest, just to be sure I want to check what state has the largest share by sorting the dataframe in descending order and only looking at the first observation.</p>
+<div id="5f55c1bc" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-stdout">
+<pre><code>The state with the largest immigrant population is: California</code></pre>
+</div>
+</div>
+<p>Now that we have confirmed that California has the most cameras and the largest share of immigrants, this contributes to my hypothesis that there is a relationship between flock cameras and immigrant populations. In my results I will take a closer look at California.</p>
+</section>
+</section>
+</section>
+<section id="the-results" class="level2">
+<h2 class="anchored" data-anchor-id="the-results">The Results</h2>
+<section id="california" class="level3">
+<h3 class="anchored" data-anchor-id="california">California</h3>
+<p>This map shows the share of immigrants per county in California.</p>
+<div id="671f1c4a" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-10-output-1.png" width="468" height="409" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>While this map shows the locations of all of the reported Flock Cameras in California as of November 2026.</p>
+<div id="b174f24d" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-11-output-1.png" width="340" height="409" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="map-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="map-analysis">Map Analysis</h3>
+<p>Both of the maps have a high concentration around the same places, the central western portion called the Bay Area, and the south western part where Los Angeles is located. It is important to note that these two areas are the hot spots on both of the maps, showing that in places were immigrants hold a higher percentage of the population, we can also find there is larger amounts of Flock Cameras. In the northern most part of the state there is a very small percentage of immigrants, and virtually no cameras in comparison to the southern parts. Looking at counties that has the darkest shade of purple in the south eastern boarder, this in Inyo County. At the time of collection, there was one reported camera in the entire county. This rains true for most of the other counties that show a small percentage of immigrants. Los Angeles and Orange Counties in the south west coast have a higher share of immigrants than the counties around them, keeping with the trend they hold the majority of the Flock cameras in the south.</p>
+</section>
+<section id="statistical-model" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-model">Statistical Model</h3>
+<p>Following the map analysis of California, I wanted to see if this pattern stayed throughout the entire country. The scatterplot above showed the positive semi-linear relationship between the amount of Flock cameras a state has and what percentage of the states population are immigrants. I had to transform the y axis to the log scale in order to clean the graph so when making the linear regression model I also took the log scale of the y axis. This way the model represents the graph instead of the raw data.</p>
+<div id="d310483e" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-stdout">
+<pre><code>                                 OLS Regression Results                                
+=======================================================================================
+Dep. Variable:          Flock Cameras   R-squared (uncentered):                   0.766
+Model:                            OLS   Adj. R-squared (uncentered):              0.762
+Method:                 Least Squares   F-statistic:                              163.9
+Date:                Sun, 13 Dec 2026   Prob (F-statistic):                    2.11e-17
+Time:                        19:44:24   Log-Likelihood:                         -133.00
+No. Observations:                  51   AIC:                                      268.0
+Df Residuals:                      50   BIC:                                      269.9
+Df Model:                           1                                                  
+Covariance Type:            nonrobust                                                  
+===============================================================================================================
+                                                  coef    std err          t      P&gt;|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------------
+Immigrant Share of Total State Population24     0.4878      0.038     12.802      0.000       0.411       0.564
+==============================================================================
+Omnibus:                        4.707   Durbin-Watson:                   1.480
+Prob(Omnibus):                  0.095   Jarque-Bera (JB):                4.343
+Skew:                          -0.646   Prob(JB):                        0.114
+Kurtosis:                       2.390   Cond. No.                         1.00
+==============================================================================
+
+Notes:
+[1] R² is computed without centering (uncentered) since the model does not contain a constant.
+[2] Standard Errors assume that the covariance matrix of the errors is correctly specified.</code></pre>
+</div>
+</div>
+<p>As shown above, the P-value is less than 0.000. With an alpha value of 0.05, I have now shown that the P-value is less than our alpha of 0.05 meaning that there is a statistically significant relationship between the number of Flock cameras in a state and that states immigration population share. My hypothesis is correct, with the maps and statistical model both showing there is a relationship.</p>
+</section>
+</section>
+<section id="how-to-understand-these-results" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-understand-these-results">How to understand these results</h2>
+<p>Understanding there is a relationship is the first step in stopping this type of surveillance. This project shows that Flock cameras are being used for political agendas, at this moment its immigration but what is to stop the next administration from targeting something else. This project is not the first to look into these cases. Legislation in California is asking for answers on why people are being targeted at certain stores and why ICE seems to have a hand in Flock camera placement. ICE has recently started “Operation Safe California” which is a 45 day raid to try and detain as many people as possible <span class="citation" data-cites="cair_2026">California (<a href="#ref-cair_2026" role="doc-biblioref">2026</a>)</span>.</p>
+<p>Flock has made statements about ICE saying there is no direct access for ICE agents, however they cannot stop a person with access from letting ICE conduct searches <span class="citation" data-cites="ipvideomarket_2026"><span class="nocase">ipvideomarket</span> (<a href="#ref-ipvideomarket_2026" role="doc-biblioref">2026</a>)</span>. They are playing the card of since they do not directly put the information into ICE’s hands it is not their fault. The CEO of the company going as far as to say they “can’t make it their problem as a company” <span class="citation" data-cites="ipvideomarket_2026"><span class="nocase">ipvideomarket</span> (<a href="#ref-ipvideomarket_2026" role="doc-biblioref">2026</a>)</span>. The truth is Flock benefits from ICE using their system, as we can tell there is an incredibly high amount of cameras being placed in locations immigrants are prone to be. For Flock, this means more cameras being installed, more people using the system, more money in Flock’s pockets. California is just one example of the people in charge using whatever means necessary to get what they want. We do not know what the next agenda will be, this type of surveillance has to be put in check before it gets worse.</p>
+
 
 
 </section>
-</section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-finding-flock2026" class="csl-entry" role="listitem">
+2026. In <em>Finding Flock</em>. <a href="https://www.findingflock.com/data">https://www.findingflock.com/data</a>.
+</div>
+<div id="ref-cair_2026" class="csl-entry" role="listitem">
+California, CAIR. 2026. <span>“Community Alert: ICE Is Conducting a 45-Day Enforcement Operation in California | CAIR California.”</span> In <em>CAIR California</em>. <a href="https://ca.cair.com/updates/community-alert-ice-is-conducting-a-45-day-enforcement-operation-in-california/">https://ca.cair.com/updates/community-alert-ice-is-conducting-a-45-day-enforcement-operation-in-california/</a>.
+</div>
+<div id="ref-chu2026" class="csl-entry" role="listitem">
+Chu. 2026. In <em>Representative Judy Chu</em>. <a href="http://chu.house.gov/media-center/press-releases/rep-judy-chu-requests-information-home-depot-and-lowes-regarding">http://chu.house.gov/media-center/press-releases/rep-judy-chu-requests-information-home-depot-and-lowes-regarding</a>.
+</div>
+<div id="ref-migration-policy-institute" class="csl-entry" role="listitem">
+Institute, Migration Policy. n.d. <span>“Immigrant Population and Share of Total Population by u.s. State, 1990-2024.”</span> In <em>Migration Policy Institute</em>. <a href="https://www.migrationpolicy.org/data-tool/immigrant-population-share-total-population-us-state">https://www.migrationpolicy.org/data-tool/immigrant-population-share-total-population-us-state</a>.
+</div>
+<div id="ref-ipvideomarket_2026" class="csl-entry" role="listitem">
+<span class="nocase">ipvideomarket</span>. 2026. <span>“Flock CEO: <span>‘They’re Gonna Enforce Immigration No Matter What Flock Does’</span>.”</span> In <em>IPVM</em>. <a href="https://ipvm.com/reports/flock-ceo-immigration">https://ipvm.com/reports/flock-ceo-immigration</a>.
+</div>
+<div id="ref-nih2026" class="csl-entry" role="listitem">
+Minority Health, National Institute on, and Health Disparities. 2026. <span>“Population Table for California Counties | Foreign Born.”</span> In <em>HDPulse Data Portal</em>. <a href="https://hdpulse.nimhd.nih.gov/data-visualization-social-table/_social/population/table?statefips=06&amp;demo=00014">https://hdpulse.nimhd.nih.gov/data-visualization-social-table/_social/population/table?statefips=06&amp;demo=00014</a>.
+</div>
+<div id="ref-openstreetmap2024" class="csl-entry" role="listitem">
+OpenStreetMap. 2024. <span>“OpenStreetMap.”</span> In <em>OpenStreetMap</em>. <a href="https://www.openstreetmap.org/">https://www.openstreetmap.org/</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

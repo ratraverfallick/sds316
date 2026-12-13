@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-49cbb10733911a5c047dfe6d98d81648.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -286,7 +286,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="research-question" class="level3">
 <h3 class="anchored" data-anchor-id="research-question">Research Question</h3>
 <p>My initial research question is very specific <em>“Would prisoner reallocation have changed the distribution of possible legal maps and therefore partisan outcomes in Texas during the 2020 redistricting cycle?”</em> This question is motivated by research done with a professor in the mathematics department developing a new fairness baseline for redistricting. The analysis below was done to better understand the counterfactual data that I am working with before I conduct my formal analysis which will involve using the GerryChain package to sample from the universe of possible maps.</p>
-<div id="a17341d2" class="cell" data-execution_count="1">
+<div id="f597bba5" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -319,7 +319,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="loading-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="loading-the-data">Loading the Data</h2>
-<div id="1af87825" class="cell" data-execution_count="2">
+<div id="ba6ca97f" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df_dist <span class="op">=</span> pd.read_excel(<span class="st">'data/Texas_district_reallocation_results.xlsx'</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>df_block <span class="op">=</span> pd.read_csv(<span class="st">'data/Texas_block_returning_data.csv'</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -470,7 +470,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="be617b3d" class="cell" data-execution_count="3">
+<div id="602d383f" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#this is the same results as above but broken down by block group </span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df_block.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -587,7 +587,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="first-question-change-in-population" class="level2">
 <h2 class="anchored" data-anchor-id="first-question-change-in-population">First question: Change in population</h2>
 <p>I notice there’s a column in the districts dataset that examines the change in total population, and the change disaggregated by racial group. What’s the average change in the House Districts’ total populations?</p>
-<div id="29fda579" class="cell" data-execution_count="4">
+<div id="fd431afd" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#on average districts change by 1,211 people BUT this tells me nothing about whether we've lost or gained </span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_dist[<span class="st">'changepop'</span>].<span class="bu">abs</span>().aggregate(<span class="st">'mean'</span>))</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -604,7 +604,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="question-1.5-of-the-districts-that-ended-up-gaining-individuals-what-was-the-average-gain" class="level2">
 <h2 class="anchored" data-anchor-id="question-1.5-of-the-districts-that-ended-up-gaining-individuals-what-was-the-average-gain">Question 1.5: Of the districts that ended up gaining individuals, what was the average gain?</h2>
-<div id="5177b2eb" class="cell" data-execution_count="5">
+<div id="7931c442" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df_dist[df_dist[<span class="st">'changepop'</span>]<span class="op">&gt;</span><span class="dv">0</span>][<span class="st">'changepop'</span>].mean()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>np.float64(763.6982107563026)</code></pre>
@@ -616,7 +616,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="second-question-successful-reallocation">Second question: Successful reallocation?</h2>
 <p>How many people were successfully reallocated?</p>
 <p>Let’s try to subtract the total population added to districts from the total removed from districts. This should tell us how many incarcerated individuals were removed but never actually reallocated.</p>
-<div id="208c9be0" class="cell" data-execution_count="6">
+<div id="12f15553" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>total_added <span class="op">=</span> df_dist[df_dist[<span class="st">'changepop'</span>]<span class="op">&gt;</span><span class="dv">0</span>][<span class="st">'changepop'</span>].<span class="bu">sum</span>()</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>total_lost <span class="op">=</span> df_dist[df_dist[<span class="st">'changepop'</span>]<span class="op">&lt;</span><span class="dv">0</span>][<span class="st">'changepop'</span>].<span class="bu">sum</span>()</span>
@@ -634,7 +634,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="third-question-change-in-population-by-demographic" class="level2">
 <h2 class="anchored" data-anchor-id="third-question-change-in-population-by-demographic">Third question: Change in population by demographic</h2>
-<div id="3f53e5c7" class="cell" data-execution_count="7">
+<div id="838ef647" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>it_list <span class="op">=</span> [<span class="st">'changew'</span>,<span class="st">'changeb'</span>, <span class="st">'changel'</span>, <span class="st">'changeo'</span>]</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> it_list: </span>
@@ -681,7 +681,7 @@ Gain or Lose? 1.0</code></pre>
 </section>
 <section id="fourth-question-now-im-curious-how-much-each-districts-total-population-is-under-or-over-the-actual-population-baseline-for-a-single-congressional-district-in-tx" class="level2">
 <h2 class="anchored" data-anchor-id="fourth-question-now-im-curious-how-much-each-districts-total-population-is-under-or-over-the-actual-population-baseline-for-a-single-congressional-district-in-tx">Fourth question: Now I’m curious how much each districts total population is under or over the actual population baseline for a single congressional district in TX</h2>
-<div id="8909a660" class="cell" data-execution_count="8">
+<div id="de1a6dd1" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>ideal <span class="op">=</span> <span class="dv">194303</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>df_dist[<span class="st">'dif_from_ideal'</span>] <span class="op">=</span> df_dist[<span class="st">'adjtotal'</span>] <span class="op">-</span> ideal</span>
@@ -986,11 +986,11 @@ Gain or Lose? 1.0</code></pre>
 <h2 class="anchored" data-anchor-id="fifth-question-geographic-patterns">Fifth question: Geographic patterns?</h2>
 <p>Since gerrymandering is inherently geographic, I’m curious whether there are geographic patterns to the districts that gain vs.&nbsp;lose population after adjustment. This should be the same thing as finding whether the adjusted districts are too big (i.e., population was gained) or too small (i.e., population was lost).</p>
 <p>First I need to get the Texas house district shape files to plot.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<div id="44124707" class="cell" data-execution_count="9">
+<div id="19b944e3" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#importing the 2022 HD shapes (this should be pre- recent mid-decade redistricting)</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>district_shape <span class="op">=</span> gpd.read_file(<span class="st">'data/TX-2022-State-House-district-shapes-no-landmarks.geojson'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="e2ca75c5" class="cell" data-execution_count="10">
+<div id="dd4c09f3" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#switching the coordinate system for plotting</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>district_shape.crs</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1014,7 +1014,7 @@ Datum: North American Datum 1983
 </div>
 </div>
 <p>Why do I get two different results for the plots below? Probably because toobig and toosmall variables are based on the legal definition of being too big or small.</p>
-<div id="d974bf71" class="cell" data-execution_count="11">
+<div id="2a6a9838" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>df_dist_wshape <span class="op">=</span> pd.concat([district_shape[[<span class="st">'geometry'</span>]],df_dist], axis <span class="op">=</span> <span class="dv">1</span>) </span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1029,7 +1029,7 @@ Datum: North American Datum 1983
 </div>
 </div>
 </div>
-<div id="d1f17040" class="cell" data-execution_count="12">
+<div id="c22fd9c4" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>color_map <span class="op">=</span> {<span class="op">-</span><span class="fl">1.0</span>: <span class="st">'blue'</span>, <span class="fl">1.0</span>: <span class="st">'red'</span>, <span class="fl">0.0</span>: <span class="st">'green'</span>}</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>color <span class="op">=</span> df_dist_wshape[<span class="st">'toobig'</span>].<span class="bu">map</span>(color_map)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1042,7 +1042,7 @@ Datum: North American Datum 1983
 </div>
 </div>
 </div>
-<div id="1f23bf77" class="cell" data-execution_count="13">
+<div id="cf866b57" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>df_dist_wshape[<span class="st">'toobig'</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
 <pre><code>toobig
@@ -1052,11 +1052,11 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Okay, so I assume that some districts can be too big, too small, or neither, but because toobig and toosmall are binary indicators, I need to make a column that accounts for all three options.</p>
-<div id="d17ccdf5" class="cell" data-execution_count="14">
+<div id="3b70b302" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>df_dist_wshape[<span class="st">'size'</span>] <span class="op">=</span> np.where(df_dist_wshape[<span class="st">'toobig'</span>] <span class="op">==</span> <span class="fl">1.0</span>, <span class="st">'big'</span>,</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>np.where(df_dist_wshape[<span class="st">'toosmall'</span>] <span class="op">==</span> <span class="fl">1.0</span>, <span class="st">'small'</span>, <span class="st">'neither'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="aa49255d" class="cell" data-execution_count="15">
+<div id="a9773865" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>df_dist_wshape.head()</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>color_map <span class="op">=</span> {<span class="st">'neither'</span>: <span class="st">'lightgrey'</span>, <span class="st">'big'</span>: <span class="st">'red'</span>, <span class="st">'small'</span>: <span class="st">'orange'</span>}</span>
@@ -1076,10 +1076,10 @@ Name: count, dtype: int64</code></pre>
 <section id="sixth-question-racial-demographics" class="level2">
 <h2 class="anchored" data-anchor-id="sixth-question-racial-demographics">Sixth question: Racial Demographics</h2>
 <p>Now lets look at the demographic breakdowns of these counties; specifically the percent of the population that is black.</p>
-<div id="5349ec76" class="cell" data-execution_count="16">
+<div id="ae006f3f" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>tx_dist_info <span class="op">=</span> pd.read_csv(<span class="st">'data/district-data.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="97276ffe" class="cell" data-execution_count="17">
+<div id="2c5c227a" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>rel_districts <span class="op">=</span> <span class="bu">list</span>(df_dist_wshape[df_dist_wshape[<span class="st">'size'</span>] <span class="op">!=</span> <span class="st">'neither'</span>][<span class="st">'district_h'</span>])</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co">#texas demo info is by district so should map perfectly!</span></span>
@@ -1088,7 +1088,7 @@ Name: count, dtype: int64</code></pre>
 <span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>tx_dist_info <span class="op">=</span> tx_dist_info.drop(<span class="dv">0</span>, axis <span class="op">=</span> <span class="dv">0</span> ).reset_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="5205e1c6" class="cell" data-execution_count="18">
+<div id="0f2fab86" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>df_150 <span class="op">=</span> pd.concat([tx_dist_info, df_dist_wshape], axis <span class="op">=</span> <span class="dv">1</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>df_150.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
@@ -1250,7 +1250,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="627fbaad" class="cell" data-execution_count="19">
+<div id="55197911" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co">#lets check that the T_20 CENS total is the same as/close to as the pre-reallocation totals</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_150.columns)</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>df_150[[<span class="st">'T_20_CENS_Total'</span>, <span class="st">'total'</span>]]</span>
@@ -1269,7 +1269,7 @@ Name: count, dtype: int64</code></pre>
       dtype='str')</code></pre>
 </div>
 </div>
-<div id="ff6459a3" class="cell" data-execution_count="20">
+<div id="e42e0dca" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>df_150[<span class="st">'CENS_total_diff_pct'</span>] <span class="op">=</span> df_150[<span class="st">'CENS_total_diff'</span>]<span class="op">/</span>df_150[<span class="st">'total'</span>]</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>df_150[<span class="st">'CENS_total_diff_pct'</span>].sort_values()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1289,7 +1289,7 @@ Name: CENS_total_diff_pct, Length: 151, dtype: float64</code></pre>
 </div>
 </div>
 <p>There is no difference between the 2020 Census totals and the totals in the adjusted data!</p>
-<div id="0352b8db" class="cell" data-execution_count="21">
+<div id="98bbd546" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tx_dist_info.index)</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_dist_wshape.index)</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>df_150.head()</span>
@@ -1324,7 +1324,7 @@ RangeIndex(start=0, stop=151, step=1)</code></pre>
 <section id="question-6.5-hispanic-population" class="level3">
 <h3 class="anchored" data-anchor-id="question-6.5-hispanic-population">Question 6.5: Hispanic Population?</h3>
 <p>Since TX has a large Hispanic population, what about the Hispanic demographic?</p>
-<div id="57e57669" class="cell" data-execution_count="22">
+<div id="fc7ac7f1" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># print(tx_dist_info.index)</span></span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># print(df_dist_wshape.index)</span></span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="co"># df_150.head()</span></span>
@@ -1358,7 +1358,7 @@ RangeIndex(start=0, stop=151, step=1)</code></pre>
 <section id="seventh-question-prison-locations" class="level2">
 <h2 class="anchored" data-anchor-id="seventh-question-prison-locations">Seventh question: Prison Locations</h2>
 <p>Lets plot the correctional facilities in TX. I think I know which districts in which they might fall…</p>
-<div id="738dd335" class="cell" data-execution_count="23">
+<div id="35473b66" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># #five largest state run prisons in texas, 3 seem to be in the same place</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="co"># adresses = pd.Series(['2661 FM 2054, Tennessee Colony, TX 75884', '2101 FM 369, Iowa Park, TX 76367', '9601 Spur 591, Amarillo, TX 79107', '1391 FM 3328, Tennessee Colony, TX 75880', '2664 FM 2054, Tennessee Colony, TX 75886'])</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1371,7 +1371,7 @@ RangeIndex(start=0, stop=151, step=1)</code></pre>
 <span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>prison_gdf <span class="op">=</span> gpd.read_file(<span class="st">'data/TX_prisons.geojson'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="3031454d" class="cell" data-execution_count="24">
+<div id="9c1283bf" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>df_150 <span class="op">=</span> df_150.set_geometry(<span class="st">'geometry'</span>, crs <span class="op">=</span> <span class="dv">3081</span>)</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>fig, axis <span class="op">=</span> plt.subplots()</span>
@@ -1396,7 +1396,7 @@ RangeIndex(start=0, stop=151, step=1)</code></pre>
 </section>
 <section id="eighth-question-the-plots-above-used-the-pct_black-with-the-unadjusted-totalscensus-counts.-do-the-results-change-when-we-ue-the-adjusted-data" class="level2">
 <h2 class="anchored" data-anchor-id="eighth-question-the-plots-above-used-the-pct_black-with-the-unadjusted-totalscensus-counts.-do-the-results-change-when-we-ue-the-adjusted-data">Eighth question: The plots above used the pct_black with the unadjusted totals/Census counts. Do the results change when we ue the adjusted data?</h2>
-<div id="67aec97e" class="cell" data-execution_count="25">
+<div id="b5db9957" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>fig, ax2 <span class="op">=</span> plt.subplots()</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>df_150[<span class="st">'adj_pct_black'</span>] <span class="op">=</span> df_150[<span class="st">'adjblack'</span>] <span class="op">/</span> df_150[<span class="st">'adjtotal'</span>]</span>
@@ -1420,12 +1420,12 @@ RangeIndex(start=0, stop=151, step=1)</code></pre>
 </section>
 <section id="ninth-question-what-about-partisanship-are-there-partisan-patterns-to-the-way-in-which-people-are-distributed" class="level2">
 <h2 class="anchored" data-anchor-id="ninth-question-what-about-partisanship-are-there-partisan-patterns-to-the-way-in-which-people-are-distributed">Ninth question: What about partisanship? Are there partisan patterns to the way in which people are distributed?</h2>
-<div id="70ac2006" class="cell" data-execution_count="26">
+<div id="90314263" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>df_elect <span class="op">=</span> pd.read_csv(<span class="st">'data/district-election-data.csv'</span>)[[<span class="st">'E_16-20_COMP_Total'</span>, <span class="st">'E_16-20_COMP_Dem'</span>, <span class="st">'E_16-20_COMP_Rep'</span>]]</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>df_elect <span class="op">=</span> df_elect.drop(<span class="dv">0</span>, axis <span class="op">=</span> <span class="dv">0</span>).reset_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="4bc70e16" class="cell" data-execution_count="27">
+<div id="5b0b0911" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>df_elect.head()</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>df_elect_shape <span class="op">=</span> pd.concat([df_elect, df_dist_wshape], axis <span class="op">=</span> <span class="dv">1</span>)</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1458,7 +1458,7 @@ RangeIndex(start=0, stop=151, step=1)</code></pre>
 <section id="tenth-question-whats-the-distribution-of-legal-maps-after-reallocation" class="level3">
 <h3 class="anchored" data-anchor-id="tenth-question-whats-the-distribution-of-legal-maps-after-reallocation">Tenth question: What’s the distribution of legal maps after reallocation?</h3>
 <p>Below I’m attempting to run the Flip Chain MCMC method using Gerrychain. This seems to work on the PA data so for stage 3. During the next stage, I’ll try to do this with Texas 2020 VTD data.</p>
-<div id="ca8448cd" class="cell" data-execution_count="28">
+<div id="14cd6042" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>pa_chain <span class="op">=</span> MarkovChain(</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    total_steps<span class="op">=</span><span class="dv">40</span>,</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    rng<span class="op">=</span><span class="dv">2024</span>,</span>
@@ -1494,7 +1494,7 @@ RangeIndex(start=0, stop=151, step=1)</code></pre>
 <span id="cb38-33"><a href="#cb38-33" aria-hidden="true" tabindex="-1"></a>pa_chain.add_constraint(contiguous)</span>
 <span id="cb38-34"><a href="#cb38-34" aria-hidden="true" tabindex="-1"></a>pa_chain.acceptance_fn <span class="op">=</span> always_accept</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="20a7f1a2" class="cell" data-execution_count="29">
+<div id="2948ee7f" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cut_edges_length(partition):</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">len</span>(partition[<span class="st">"cut_edges"</span>])</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1502,7 +1502,7 @@ RangeIndex(start=0, stop=151, step=1)</code></pre>
 <span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    constraints.UpperBound(cut_edges_length, <span class="dv">2</span> <span class="op">*</span> <span class="bu">len</span>(pa_chain.initial_partition[<span class="st">"cut_edges"</span>]))</span>
 <span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="629d858d" class="cell" data-execution_count="30">
+<div id="392a1157" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pandas.DataFrame(</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">sorted</span>(partition[<span class="st">"SEN12"</span>].percents(<span class="st">"Democratic"</span>))</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> partition <span class="kw">in</span> pa_chain.with_progress_bar()</span>
@@ -1514,7 +1514,7 @@ RangeIndex(start=0, stop=151, step=1)</code></pre>
 <span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <script type="application/vnd.jupyter.widget-view+json">
-{"model_id":"f348b2f23ef34bc5a7c563a9eed1b3c0","version_major":2,"version_minor":0,"quarto_mimetype":"application/vnd.jupyter.widget-view+json"}
+{"model_id":"28095c236ba6488fa7f9fc6d9b8e195c","version_major":2,"version_minor":0,"quarto_mimetype":"application/vnd.jupyter.widget-view+json"}
 </script>
 </div>
 <div class="cell-output cell-output-display">
@@ -1542,7 +1542,7 @@ RangeIndex(start=0, stop=151, step=1)</code></pre>
 </ol>
 </section></div></main> <!-- /main -->
 <script type="application/vnd.jupyter.widget-state+json">
-{"state":{"56c98b6f7e8b4ab999af9ae57c930b8d":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_aad61134f578417fb3478964bb6ce333","placeholder":"​","style":"IPY_MODEL_cde5ea51042948779a9bc9ffc2d0fcb4","tabbable":null,"tooltip":null,"value":"100%"}},"71ef2599ae9546d8a7409ef1434f7843":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"86e9e4691ae64474bf4f1e9f205d4d27":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_8e660c9f2116430abce145e170d5bbe1","placeholder":"​","style":"IPY_MODEL_dd1eb9886cf143718fd42824d15f7375","tabbable":null,"tooltip":null,"value":" 40/40 [00:00&lt;00:00, 605.70it/s]"}},"8e660c9f2116430abce145e170d5bbe1":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"aad61134f578417fb3478964bb6ce333":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"ba618a64ac8c4aba8a603369c2b533e5":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"cde5ea51042948779a9bc9ffc2d0fcb4":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"dcc4ab2cb0884d038627b375b89fc468":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"FloatProgressModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"ProgressView","bar_style":"success","description":"","description_allow_html":false,"layout":"IPY_MODEL_71ef2599ae9546d8a7409ef1434f7843","max":40,"min":0,"orientation":"horizontal","style":"IPY_MODEL_f21bdb9eb6ed4812b7c36cd747e1fce0","tabbable":null,"tooltip":null,"value":40}},"dd1eb9886cf143718fd42824d15f7375":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"f21bdb9eb6ed4812b7c36cd747e1fce0":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"ProgressStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","bar_color":null,"description_width":""}},"f348b2f23ef34bc5a7c563a9eed1b3c0":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HBoxModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HBoxView","box_style":"","children":["IPY_MODEL_56c98b6f7e8b4ab999af9ae57c930b8d","IPY_MODEL_dcc4ab2cb0884d038627b375b89fc468","IPY_MODEL_86e9e4691ae64474bf4f1e9f205d4d27"],"layout":"IPY_MODEL_ba618a64ac8c4aba8a603369c2b533e5","tabbable":null,"tooltip":null}}},"version_major":2,"version_minor":0}
+{"state":{"0d3b52eaf3094ee299a89e253ce79129":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"28095c236ba6488fa7f9fc6d9b8e195c":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HBoxModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HBoxView","box_style":"","children":["IPY_MODEL_fe1360d978d348f595e802ef8bb4c455","IPY_MODEL_e3da881855484f5ba8d8f27ccda71b38","IPY_MODEL_2dda3fcb70a94340bd20c742ff6a07d8"],"layout":"IPY_MODEL_8306412307a24344914aa26e808a9555","tabbable":null,"tooltip":null}},"2dda3fcb70a94340bd20c742ff6a07d8":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_df724b668aca45ffacf1ab73ec4cab9b","placeholder":"​","style":"IPY_MODEL_59dac4d8e6a64808824b8d45e43c79bb","tabbable":null,"tooltip":null,"value":" 40/40 [00:00&lt;00:00, 459.48it/s]"}},"595e71fae7684c469866c5b718d83d51":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"ProgressStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","bar_color":null,"description_width":""}},"59dac4d8e6a64808824b8d45e43c79bb":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"6f9163ffcab44fa4921d06dbb53c8123":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"8306412307a24344914aa26e808a9555":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"a71659edcd494ae5b78b2b23164d4b3e":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"df724b668aca45ffacf1ab73ec4cab9b":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"e3da881855484f5ba8d8f27ccda71b38":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"FloatProgressModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"ProgressView","bar_style":"success","description":"","description_allow_html":false,"layout":"IPY_MODEL_0d3b52eaf3094ee299a89e253ce79129","max":40,"min":0,"orientation":"horizontal","style":"IPY_MODEL_595e71fae7684c469866c5b718d83d51","tabbable":null,"tooltip":null,"value":40}},"fe1360d978d348f595e802ef8bb4c455":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_6f9163ffcab44fa4921d06dbb53c8123","placeholder":"​","style":"IPY_MODEL_a71659edcd494ae5b78b2b23164d4b3e","tabbable":null,"tooltip":null,"value":"100%"}}},"version_major":2,"version_minor":0}
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

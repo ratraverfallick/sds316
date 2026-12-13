@@ -8,9 +8,9 @@
 
 <meta name="author" content="Rae Traver-Fallick">
 <meta name="dcterms.date" content="2026-09-30">
-<meta name="description" content="Using ensembles to quantify prison gerrymandering">
+<meta name="description" content="Using ensembles to quantify prison gerrymandering’s impact on majority-minority district counts">
 
-<title>Ensemble analysis of prison gerrymandering refroms – SDS316 - Fall 2026</title>
+<title>Ensemble analysis of prison gerrymandering reforms – SDS316 - Fall 2026</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -29,7 +29,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -49,7 +68,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-49cbb10733911a5c047dfe6d98d81648.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -180,7 +199,14 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#project-overview" id="toc-project-overview" class="nav-link active" data-scroll-target="#project-overview">Project Overview</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the Data</a></li>
+  <li><a href="#the-process" id="toc-the-process" class="nav-link" data-scroll-target="#the-process">The Process</a>
+  <ul class="collapse">
+  <li><a href="#data-cleaning-preprocessing" id="toc-data-cleaning-preprocessing" class="nav-link" data-scroll-target="#data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</a></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a></li>
+  </ul></li>
+  <li><a href="#the-results" id="toc-the-results" class="nav-link" data-scroll-target="#the-results">The Results</a></li>
   </ul>
 </nav>
     </div>
@@ -189,7 +215,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Ensemble analysis of prison gerrymandering refroms</h1>
+<h1 class="title">Ensemble analysis of prison gerrymandering reforms</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Geography</div>
     <div class="quarto-category">Elections</div>
@@ -202,7 +228,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Using ensembles to quantify prison gerrymandering
+    Using ensembles to quantify prison gerrymandering’s impact on majority-minority district counts
   </div>
 </div>
 
@@ -231,14 +257,159 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="project-overview" class="level2">
-<h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
-<p>Current methods in detecting partisan gerrymandering revolve around the use of ensemble models, which sample from the universe of possible legal maps in order to better understand the distribution of these maps and whether proposed maps are within the range of possibility if no partisan intent is assumed. However, ensembles are rarely used in any studies of prison gerrymandering and its effect, and I wonder whether ensembles, specifically Dr.&nbsp;Moon Duchin’s Recombination (ReCom) or Reversible Recombination models (RevReCom), have untapped utility in this context. First, I intend to examine whether the distribution of Democratic seats won across possible legal maps in Texas changes measurably after the reallocation of incarcerated Texans to their last known home address. Second, I’m interested in not only quantifying the impact of reallocation on the possible realm of maps, but investigating a way to use pre-allocation ensembles to detect the presence of prison gerrymandering. I choose to focus on Texas due to its relevance in the literature.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Prison gerrymandering is the phenomenon of counting incarcerated individuals at the address of their carceral facility for the purpose of redistricting. The practice reflects the U.S. Census, whose “usual residence rule” stipulates that individuals be counted at “the place where they live and sleep most of the time” on Census Day. However, though counting incarcerated people at their carceral addresses is consistent with U.S. Census Bureau policy, this practice has a wide range of knock-on effects. For example, a counterfactual analysis by Remster et. al.&nbsp;revealed that prison gerrymandering inflates the influence of voters in the predominantly white counties where carceral facilities are located, while simultaneously deflating the voting power of those in the predominantly Black neighborhoods from which, by virtue of the racialized nature of American mass incarceration, incarcerated individuals tend to be drawn<span class="citation" data-cites="remster2018shifting">(<a href="#ref-remster2018shifting" role="doc-biblioref">Remster and Kramer 2018</a>)</span>. Further, since these majority white counties are typically suburban and rural, whereas the predominantly Black neighborhoods are often urban, Remster et. al.&nbsp;argue that prison gerrymandering also displaces voting power from urban areas out to suburban and rural ones<span class="citation" data-cites="remster2018shifting">(<a href="#ref-remster2018shifting" role="doc-biblioref">Remster and Kramer 2018</a>)</span>. The electoral effects of this shift remain an open question. In a study of New York State after its prohibition on prison gerrymandering, Williamson and King estimate that the state’s ban did have electoral consequences, to the benefit of state Democrats.<span class="citation" data-cites="williamson2022redistricting">(<a href="#ref-williamson2022redistricting" role="doc-biblioref">Williamson and King 2022</a>)</span> However, in their ensemble analysis on New York State maps before and after its prison gerrymandering ban, White et. al.&nbsp;assert that the legislation had very little impact on the possible electoral results.<span class="citation" data-cites="white2024prison">(<a href="#ref-white2024prison" role="doc-biblioref">White et al. 2024</a>)</span></p>
+<p>This project investigates a very similar question, asking: Would a statewide prison gerrymandering ban have a measurable impact on the number of minority black state house districts in Texas? This shift from a focus on partisan outcomes to racial ones is motivated by a few considerations: first, the availability of the counterfactual data on which the analysis is based, which includes adjusted demographic totals by Census block, but no information on adjusted electoral results. Second, this analysis is also motivated by outside research conducted by the author on detecting minority vote dilution during redistricting.</p>
+<p>Similar to Williamson and King, this project takes a counterfactual approach; using Remster et. al.’s adjusted Census block level population counts, which correctly reassign prisoners to their home counties, an ensemble method is used to determine the range of possible TX electoral maps under the original and counterfactual demographic conditions[<span class="citation" data-cites="williamson2022redistricting">Williamson and King (<a href="#ref-williamson2022redistricting" role="doc-biblioref">2022</a>)</span>]<span class="citation" data-cites="kramer2026dataset">(<a href="#ref-kramer2026dataset" role="doc-biblioref">Kramer and Wilson 2022</a>)</span>. For each possible map, the number of majority Black, majority Latino, and majority-person-of-color (POC) districts are counted, providing a plausible distribution of the number of Black and Latino districts per plan under both the original and counterfactual conditions.</p>
+<div class="callout-Results">
+<p>Initial results reveal that the distribution of minority-majority districts per plan is either not affected or is negatively affected by reallocation of incarcerated individuals . However, further investigation is necessary to verify this claim.</p>
+</div>
+</section>
+<section id="about-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-data">About the Data</h2>
+<p>This dataset contains 2020 Census demographic data at the Census block level for Texas. Each row represents a single Census block, and the dataset holds original and adjusted demographic information for all 668,757 blocks in the state. The demographics that the dataset tracks are the original and adjusted total population of a block and the total Black, White, Latino, and “other” populations, where all four categories follow the U.S. Census definitions.</p>
+</section>
+<section id="the-process" class="level2">
+<h2 class="anchored" data-anchor-id="the-process">The Process</h2>
+<p>This project utilized ReCombination (ReCom), a form of Markov-Chain Monte Carlo (MCMC) sampling introduced by DeFord, Duchin, and Solomon in their paper “Recombination: A family of Markov chains for redistricting.”<span class="citation" data-cites="deford2021recombination">(<a href="#ref-deford2021recombination" role="doc-biblioref">DeFord et al. 2021</a>)</span> ReCom samples from the distribution of possible electoral maps by, at each step, combining two adjacent districts and randomly partitioning the product of the merge to create two new districts with different boundaries from the initial two.</p>
+<p>In “Recombination,” DeFord et. al.&nbsp;establish that 20,000 steps is generally sufficient to ensure that the sampled maps do not hinge too much on the initial starting partition.<span class="citation" data-cites="deford2021recombination">(<a href="#ref-deford2021recombination" role="doc-biblioref">DeFord et al. 2021</a>)</span> Thus, the ReCom procedure below is 20,000 steps long, meaning that it produces 20,000 distinct partitions (one per step). For each partition, demographic information is calculated for each district.</p>
+<section id="data-cleaning-preprocessing" class="level3">
+<h3 class="anchored" data-anchor-id="data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</h3>
+<p>To perform EDA, counterfactual data at the state house district level was merged with TX district geometry <span class="citation" data-cites="dra2020districts">(<a href="#ref-dra2020districts" role="doc-biblioref"><em>TX 2020 State House</em>, n.d.</a>)</span>. All 150 districts were accounted for after the merge.</p>
+<p>MCMC analysis was performed at the Census block level. Counterfactual data was merged with TX Census block geometry by 15-digit GEOID<span class="citation" data-cites="tlc2020blocks">(<a href="#ref-tlc2020blocks" role="doc-biblioref"><em>2020 Census Geography - Blocks</em>, n.d.</a>)</span>. No data was lost as a result of the merge.</p>
+<p>Further, in an effort to speed up running the chain, an attempt was made to aggregate Census blocks at the Census tract level, which would result in a 10-fold reduction in the number of geographic regions on which the ReCom sampling method would run. However, this methodology was revealed to have severe limitations when comparing the original and adjusted population data.</p>
+<p>The final analysis was done at the Census block level.</p>
+</section>
+<section id="exploratory-data-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h3>
+<section id="which-districts-change-drastically-after-adjustment" class="level4">
+<h4 class="anchored" data-anchor-id="which-districts-change-drastically-after-adjustment">Which districts change drastically after adjustment?</h4>
+<p>Most of the districts that are too big after reallocation are near/encompassing cities, while the ones that shrink are in rural regions. This makes sense given Remster et. al.’s conclusions. One district that seems to defy this pattern is one the top right of the state; it is too large after redistricting, but does not contain a major Texas city.</p>
+<div id="3246fe5b" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-5-output-1.png" width="456" height="443" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="racial-demographics-of-the-regions-most-impacted" class="level4">
+<h4 class="anchored" data-anchor-id="racial-demographics-of-the-regions-most-impacted">Racial demographics of the regions most impacted</h4>
+</section>
+<section id="black-population" class="level4">
+<h4 class="anchored" data-anchor-id="black-population">Black population</h4>
+<p>Districts that lose individuals seem to lose more Black individuals than districts that gain individuals tend to gain.</p>
+<div id="1ab878e9" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-7-output-1.png" width="662" height="463" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="latino-population" class="level4">
+<h4 class="anchored" data-anchor-id="latino-population">Latino population</h4>
+<p>Districts that lose individuals seem to lose more Latino individuals than districts that gain individuals tend to gain. However, the increases in Latino individuals in gain districts appears to be greater than their increases in Black individuals.</p>
+<div id="69d20e76" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-8-output-1.png" width="668" height="463" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="non-white-population" class="level4">
+<h4 class="anchored" data-anchor-id="non-white-population">Non-white population</h4>
+<p>Loss districts can lose up to over 8,000 POC individuals, while gain districts only gain a fraction of that value at most.</p>
+<div id="4a2f752c" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-9-output-1.png" width="698" height="463" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Because gain districts receive far fewer Black/Latino/POC individuals than loss districts lose, its unclear whether the number of majority-minority districts is likely to shift between the original and adjusted sample maps.</p>
+</section>
+</section>
+</section>
+<section id="the-results" class="level2">
+<h2 class="anchored" data-anchor-id="the-results">The Results</h2>
+<section id="simulated-maps" class="level4">
+<h4 class="anchored" data-anchor-id="simulated-maps">Simulated Maps</h4>
+<p>::: {layout: [47, -6, 47], [47, -6, 47]}</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="results/adjusted/map_images/Map_0_adj.png" class="img-fluid figure-img" width="450"></p>
+<figcaption>Adjusted Map (Step 0)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="results/adjusted/map_images/Map_4000_adj.png" class="img-fluid figure-img" width="450"></p>
+<figcaption>Adjusted Map (Step 4,000)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="results/adjusted/map_images/Map_8000_adj.png" class="img-fluid figure-img" width="450"></p>
+<figcaption>Adjusted Map (Step 8,000)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="results/adjusted/map_images/Map_12000_adj.png" class="img-fluid figure-img" width="450"></p>
+<figcaption>Adjusted Map (Step 12,000)</figcaption>
+</figure>
+</div>
+<p>A sample of plausible 2020 TX state house district maps. :::</p>
+</section>
+<section id="distribution-of-several-different-features-of-simulated-maps" class="level4">
+<h4 class="anchored" data-anchor-id="distribution-of-several-different-features-of-simulated-maps">Distribution of several different features of simulated maps</h4>
+<p>We see that the distribution of the total Black-majority districts in a plan does not differ visually between the samples created via the adjusted and non-adjusted data.</p>
+<p><img src="results/Black-maj_distribution.png" class="img-fluid"></p>
+<p>Likewise, the distribution of the total Latino-majority districts in a plan for the non-adjusted sample is shifted rightward from that of its adjusted counterpart. That is, it appears that the plans created with the non-adjusted population data produce greater numbers of majority Latino districts, more often.</p>
+<p><img src="results/Latino-maj_distribution.png" class="img-fluid"></p>
+<p>A similar pattern repeats for the distribution of POC-majority districts. The sampled plans created using the adjusted population data seem to allocate fewer majority POC districts than the sampled plans created using the non-adjusted data.</p>
+<p><img src="results/POC-maj_distribution.png" class="img-fluid"></p>
+<p>Together these results indicate that the occurrence of prison gerrymandering may have little effect or even a positive effect on the prevalence of majority-minority state house districts in TX. However, since these conclusions contradict this project’s initial hypothesis, further investigation must be completed to verify these results.</p>
+
 
 
 </section>
+</section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-tlc2020blocks" class="csl-entry" role="listitem">
+<em>2020 Census Geography - Blocks</em>. n.d. <a href="https://data.capitol.texas.gov/dataset/2020-census-geography" class="uri">Https://data.capitol.texas.gov/dataset/2020-census-geography</a>; Texas Legislative Council Data Project.
+</div>
+<div id="ref-deford2021recombination" class="csl-entry" role="listitem">
+DeFord, Daryl, Moon Duchin, and Justin Solomon. 2021. <span>“Recombination: A Family of Markov Chains for Redistricting.”</span> <em>Harvard Data Science Review</em> 3 (1): 3.
+</div>
+<div id="ref-kramer2026dataset" class="csl-entry" role="listitem">
+Kramer, Remster, Rory, and Denise Wilson. 2022. <em>Texas Block-Level 2020 Counterfactual Prisoner Adjusted Redistricting Data with Aggregations to State Legislative Districts</em>. <a href="https://redistrictingdatahub.org/dataset/texas-blocklevel-2020-counterfactual-prisoner-adjusted-redistricting-data-with-aggregations-to-state-legislative-districts/" class="uri">Https://redistrictingdatahub.org/dataset/texas-blocklevel-2020-counterfactual-prisoner-adjusted-redistricting-data-with-aggregations-to-state-legislative-districts/</a>; Redistricting Data Project.
+</div>
+<div id="ref-remster2018shifting" class="csl-entry" role="listitem">
+Remster, Brianna, and Rory Kramer. 2018. <span>“Shifting Power: The Impact of Incarceration on Political Representation.”</span> <em>Du Bois Review: Social Science Research on Race</em> 15 (2): 417–39.
+</div>
+<div id="ref-dra2020districts" class="csl-entry" role="listitem">
+<em>TX 2020 State House</em>. n.d. <a href="https://davesredistricting.org/maps#viewmap::d7ff882d-9e26-4958-aaf0-84726cfe22c9" class="uri">Https://davesredistricting.org/maps#viewmap::d7ff882d-9e26-4958-aaf0-84726cfe22c9</a>; Dave’s Redistricting.
+</div>
+<div id="ref-white2024prison" class="csl-entry" role="listitem">
+White, Ariel, Helen Webley Brown, and Zachary D Markovich. 2024. <em>"Prison Gerrymandering": How Much Do Prison Population Counts Matter for Redistricting Outcomes?</em>
+</div>
+<div id="ref-williamson2022redistricting" class="csl-entry" role="listitem">
+Williamson, Ryan D, and Bridgett A King. 2022. <span>“Redistricting and Incarceration: Examining the Electoral Consequences of New York’s Prohibition on Prison Gerrymandering.”</span> <em>State Politics &amp; Policy Quarterly</em> 22 (4): 418–37.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

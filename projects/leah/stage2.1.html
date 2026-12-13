@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-49cbb10733911a5c047dfe6d98d81648.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -272,7 +272,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="first-question-which-states" class="level2">
 <h2 class="anchored" data-anchor-id="first-question-which-states">First question: which states?</h2>
 <p>I first want to know where the flock cameras are showing up. Which states have the most flock cameras?</p>
-<div id="61f220f8" class="cell" data-execution_count="1">
+<div id="7b751500" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pyprojroot <span class="im">import</span> here <span class="co"># this helps us navigate tricky path stuff between local runs and quarto builds</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -300,7 +300,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="second-question-where" class="level2">
 <h2 class="anchored" data-anchor-id="second-question-where">Second Question: where?</h2>
 <p>Before I move on with this line, I want to figure out where the cameras are placed within the states. Specifically what kind of establishments have the cameras on their property. For this, I am going to explore the private operators of Flock cameras. Who invests in flock cameras, meaning where within the states/cities are they found?</p>
-<div id="b6a5e28c" class="cell" data-execution_count="2">
+<div id="553d35b7" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>file_path_2 <span class="op">=</span> here(<span class="st">"projects/leah/_data/private-operators.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df2 <span class="op">=</span> pd.read_csv(file_path_2, sep<span class="op">=</span><span class="st">','</span>)  </span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -330,7 +330,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="third-question-cities-in-california-and-political-party" class="level2">
 <h2 class="anchored" data-anchor-id="third-question-cities-in-california-and-political-party">Third Question: Cities in California and political party?</h2>
-<div id="2c64a081" class="cell" data-execution_count="3">
+<div id="d0b94324" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>file_path_cities <span class="op">=</span> here(<span class="st">"projects/leah/_data/findingflock-cameras-by-city.csv"</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>df_cities <span class="op">=</span> pd.read_csv(file_path_cities, sep<span class="op">=</span><span class="st">','</span>) </span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -374,7 +374,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>I wanted to see which cities had specifically flock cameras because there are some other ones on the market that I am not looking into. I am curious what political party these cities fall into, I have to find out which county they are first since my dataset containing the election results are sorted by county. I used this website <a href="https://attorneysearchnetwork.com/resources/cities.htm">California Counties</a> to find my answers.</p>
 <p>San Jose: Santa Clara County Oakland: Alameda County San Francisco: San Francisco County Los Angeles: Los Angeles County Santa Rosa: Sonoma County</p>
 <p>Now I can see which party won in the 2024 election within those counties. I know historically California is a very blue state so I am expecting the democratic party, in this case Kamala Harris, to be the winner.</p>
-<div id="d4a85885" class="cell" data-execution_count="4">
+<div id="94f70f76" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>file_path_election <span class="op">=</span> here(<span class="st">"projects/leah/_data/Presidential-Election-Results-by-US-County-2024.csv"</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>df_election <span class="op">=</span> pd.read_csv(file_path_election, sep<span class="op">=</span><span class="st">','</span>)  </span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -409,7 +409,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="fourth-question-immigration" class="level2">
 <h2 class="anchored" data-anchor-id="fourth-question-immigration">Fourth Question: Immigration?</h2>
-<div id="0123e1f0" class="cell" data-execution_count="5">
+<div id="50269c27" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>file_path_immigration <span class="op">=</span> here(<span class="st">"projects/leah/_data/mpi-data-hub_immigrants_n-percent-us-population-by-state-2024.csv"</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>df_immigration <span class="op">=</span> pd.read_csv(file_path_immigration, sep<span class="op">=</span><span class="st">','</span>)  </span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># accidentally had 6000 extra empty lines from the excel file that I downloaded whoops!</span></span>
@@ -908,7 +908,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>I want to be able to compare these reults with something so I am going to find the average Immigrant Share of Total State Population for all 50 states. There is a row for the whole United States already but I want the average of all individual states in 2024.</p>
-<div id="6ffcd55f" class="cell" data-execution_count="6">
+<div id="01aba7a3" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#i have to make the column numeric and take away the percent</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>avg_immigration <span class="op">=</span> df_immigration[<span class="st">'Immigrant Share of Total State Population24'</span>].<span class="bu">str</span>[:<span class="op">-</span><span class="dv">1</span>].astype(<span class="bu">float</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(avg_immigration)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -968,7 +968,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 Name: Immigrant Share of Total State Population24, dtype: float64</code></pre>
 </div>
 </div>
-<div id="24feb140" class="cell" data-execution_count="7">
+<div id="8b223abb" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I also have to take away the first row because that represents the entire United States</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>avg_immigration <span class="op">=</span> avg_immigration.iloc[<span class="dv">1</span>:]</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(avg_immigration)</span>

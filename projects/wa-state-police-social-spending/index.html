@@ -9,7 +9,7 @@
 <meta name="author" content="Julia Laney">
 <meta name="dcterms.date" content="2026-09-30">
 
-<title>Washington State Law Enforcement &amp; Social Spending – SDS316 - Fall 2026</title>
+<title>Law Enforcement Spending, Social Spending, and Crime in Washington State Counties – SDS316 - Fall 2026</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -28,7 +28,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -48,7 +102,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-49cbb10733911a5c047dfe6d98d81648.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -179,10 +233,20 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#project-overview" id="toc-project-overview" class="nav-link active" data-scroll-target="#project-overview">Project Overview</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the Data</a></li>
+  <li><a href="#the-process" id="toc-the-process" class="nav-link" data-scroll-target="#the-process">The Process</a>
   <ul class="collapse">
-  <li><a href="#components" id="toc-components" class="nav-link" data-scroll-target="#components">Components</a></li>
+  <li><a href="#data-cleaning-preprocessing" id="toc-data-cleaning-preprocessing" class="nav-link" data-scroll-target="#data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</a></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a></li>
   </ul></li>
+  <li><a href="#the-results" id="toc-the-results" class="nav-link" data-scroll-target="#the-results">The Results</a>
+  <ul class="collapse">
+  <li><a href="#result-1-there-is-a-weak-and-statistically-insignificant-relationship-between-police-spending-social-spending-and-crime." id="toc-result-1-there-is-a-weak-and-statistically-insignificant-relationship-between-police-spending-social-spending-and-crime." class="nav-link" data-scroll-target="#result-1-there-is-a-weak-and-statistically-insignificant-relationship-between-police-spending-social-spending-and-crime.">Result 1: There is a weak and statistically insignificant relationship between police spending, social spending, and crime.</a></li>
+  <li><a href="#result-2-the-two-types-of-spending-are-unrelated." id="toc-result-2-the-two-types-of-spending-are-unrelated." class="nav-link" data-scroll-target="#result-2-the-two-types-of-spending-are-unrelated.">Result 2: The two types of spending are unrelated.</a></li>
+  <li><a href="#result-3-social-spending-grew-more-over-the-period-2020-2025-than-police-spending" id="toc-result-3-social-spending-grew-more-over-the-period-2020-2025-than-police-spending" class="nav-link" data-scroll-target="#result-3-social-spending-grew-more-over-the-period-2020-2025-than-police-spending">Result 3: Social spending grew more over the period 2020-2025 than police spending</a></li>
+  </ul></li>
+  <li><a href="#how-to-understand-these-results" id="toc-how-to-understand-these-results" class="nav-link" data-scroll-target="#how-to-understand-these-results">How to understand these results</a></li>
   </ul>
 </nav>
     </div>
@@ -191,13 +255,14 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Washington State Law Enforcement &amp; Social Spending</h1>
+<h1 class="title">Law Enforcement Spending, Social Spending, and Crime in Washington State Counties</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Police spending</div>
     <div class="quarto-category">Social spending</div>
     <div class="quarto-category">Crime reduction</div>
     <div class="quarto-category">Municipal budget</div>
     <div class="quarto-category">Washington state</div>
+    <div class="quarto-category">Government involvement</div>
   </div>
   </div>
 
@@ -227,22 +292,228 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="project-overview" class="level2">
-<h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
-<p>This project explores the breakdown of police spending and social spending in each of Washington state’s 39 counties. Using Washington state fiscal information, I am looking at each county’s budget to see which counties spend the most on social services relative to their police spending. Further, I am looking at crime statistics by county to explore the relationship between police spending, social spending, and crime. Because some studies have shown that police spending reduces crime short-term while social spending reduces crime long-term, I am going to identify any significant changes in a county’s police or social spending, then evaluate the impact of these changes on crime after a given period.</p>
-<section id="components" class="level3">
-<h3 class="anchored" data-anchor-id="components">Components</h3>
-<ul>
-<li><a href="../../projects/wa-state-police-social-spending/research-plan.html">Research Plan</a></li>
-<li><a href="../../projects/wa-state-police-social-spending/stage2.html">Exploratory Data Analysis</a></li>
-<li><a href="../../projects/wa-state-police-social-spending/stage2-writing.html">Initial draft writing &amp; reflection</a></li>
-</ul>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This project explores the relationship between police spending, social spending, and crime in Washington state counties. Police spending and the allocation of funds between police and social services is a widely discussed topic. Some studies assert that increased police spending fails to reduce crime and that increased social spending is a better tool for long-term crime reduction. The effectiveness of funding largely comes down to how it is allocated.</p>
+<p>A multiple regression analyzing the relationship between police spending and crime and social spending and crime found that neither was statistically significant, with the two spending variables explaining only 11.2% of the variation in violent crime rate changes among the counties included in the regression. Interestingly, changes in law enforcement and social spending were largely uncorrelated with one another, which suggests that growth in one category does not necessarily accompany growth in the other. Despite their similarly weak associations with crime, social spending per capita grew faster than law enforcement spending per capita between 2020 and 2025, averaging about 49% growth compared to 33%. These findings highlight the difficulty in establishing a relationship between spending and crime.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>There is a weak and statistically insignificant relationship between police spending, social spending, and crime. Social spending per capita grew faster than law enforcement spending per capita between 2020 and 2025, averaging about 49% growth compared to 33%.</p>
+</div>
+</div>
+</section>
+<section id="about-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-data">About the Data</h2>
+<p>The data spans 2020-2025. Crime data was sourced from the Washington Association of Sheriffs &amp; Police Chiefs’ Criminal Justice Information Support Department. There are 234 observations across all 6 years. The law enforcement and social service spending data was sourced from the State Auditor’s Office’s Finacial Intelligence Tool (FIT). In the law enforcement spending dataset, law enforcement activities include police operations, traffic policing, administration, crime prevention, training, facilities, and property and evidence room. In the social spending dataset, social services include homeless services, mental health services, public safety services, chemical dependency services, welfare, child services, aging and disability services, veterans services, developmental disability services, and domestic violence services.</p>
+</section>
+<section id="the-process" class="level2">
+<h2 class="anchored" data-anchor-id="the-process">The Process</h2>
+<section id="data-cleaning-preprocessing" class="level3">
+<h3 class="anchored" data-anchor-id="data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</h3>
+<p>Crime and spending data were joined together into a single dataframe for analysis. Spending data had to be cleaned so that dollar amounts were treated as integers/floats and could be used for calculations. There were some observations in the spending data that were listed as “No filing” or “Pending revision” as of November 23, 2026. In the 2024 data for both law enforcement and social services spending, there was one county that was pending revision. In the 2021 data, there was one county pending revision. In the 2025 data, there was one county pending revision and three counties with no filing. I handled this by assigning these observations as NaN. This ensured that these counties could be included in the dataset, but that missing values would not impede the analysis or calculation work. Calculations were added to the dataframe to assist with analysis, and include per capita spending calculations for each county and crime rate.</p>
+</section>
+<section id="exploratory-data-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h3>
+<p>Early exploratory data analysis focused on the year 2025. I wanted to answer: 1. On average, how much did counties spend on police and social services?, and 2. What, if any, relationship exists between either type of spending and crime?</p>
+<p>I found that in 2025, Washington counties spent an average of $24,960,060 on law enforcement and $65,967,350 on social services. This challenged my initial assumption that police spending would be higher.</p>
+<p>From here, I made a scatterplot that plotted law enforcement spending per capita against the violent crime rate.</p>
+<div id="e4bbf871" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pyprojroot <span class="im">import</span> here</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>file_2025 <span class="op">=</span> here(<span class="st">"projects/wa-state-police-social-spending/_data/change_20_25_final.csv"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>cd_2025 <span class="op">=</span> pd.read_csv(file_2025)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>plot4 <span class="op">=</span> cd_2025[[<span class="st">"Law Enforcement Spending Per Capita"</span>, <span class="st">"Violent Offenses Per 100k (crime rate)"</span>]].dropna()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> plot4[<span class="st">"Law Enforcement Spending Per Capita"</span>]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> plot4[<span class="st">"Violent Offenses Per 100k (crime rate)"</span>]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>plt.scatter(x, y)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#line of best fit</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>m, b <span class="op">=</span> np.polyfit(x, y, <span class="dv">1</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>plt.plot(x, m<span class="op">*</span>x <span class="op">+</span> b)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Law Enforcement Spending Per Capita"</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Violent Offenses per 100,000 People"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Law Enforcement Spending and Violent Crime Rate by Washington State County (2025)"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-2-output-1.png" width="720" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>I found that there is a positive relationship between law enforcement spending per capita and violent crime rates, which challenged my assumption that greater spending would be associated with lower violent crime. However, there is an extreme outlier in the upper right corner of the plot, which appears to be influencing the relationship. Throughout the analysis, counties with small populations were highly influential over analyses of this type.</p>
+<div id="f7e5b3b3" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>plot5 <span class="op">=</span> cd_2025[[<span class="st">"Social Spending Per Capita"</span>, <span class="st">"Violent Offenses Per 100k (crime rate)"</span>]].dropna()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> plot5[<span class="st">"Social Spending Per Capita"</span>]</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> plot5[<span class="st">"Violent Offenses Per 100k (crime rate)"</span>]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>plt.scatter(x, y)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#line of best fit</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>m, b <span class="op">=</span> np.polyfit(x, y, <span class="dv">1</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>plt.plot(x, m<span class="op">*</span>x <span class="op">+</span> b)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Social Spending Per Capita"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Violent Offenses per 100,000 People"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Social Spending and Violent Crime Rate by Washington State County (2025)"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-3-output-1.png" width="647" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This plot shows a slightly negative relationship between social spending per capita and violent crime rates, meaning higher social spending per capita is associated with a lower violent crime rate. Once again, the smallest counties are major outliers.</p>
+</section>
+</section>
+<section id="the-results" class="level2">
+<h2 class="anchored" data-anchor-id="the-results">The Results</h2>
+<section id="result-1-there-is-a-weak-and-statistically-insignificant-relationship-between-police-spending-social-spending-and-crime." class="level3">
+<h3 class="anchored" data-anchor-id="result-1-there-is-a-weak-and-statistically-insignificant-relationship-between-police-spending-social-spending-and-crime.">Result 1: There is a weak and statistically insignificant relationship between police spending, social spending, and crime.</h3>
+<p>The two graphs below show changes in each of spending plotted against violent crime between the years 2020 and 2025.</p>
+<div id="57aae384" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>file_change_1 <span class="op">=</span> here(<span class="st">"projects/wa-state-police-social-spending/_data/change_20_25_final.csv"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df1 <span class="op">=</span> pd.read_csv(file_change_1)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>file_county_1 <span class="op">=</span> here(<span class="st">"projects/wa-state-police-social-spending/_data/county_data_final.csv"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>df2 <span class="op">=</span> pd.read_csv(file_county_1)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#remove the NaNs</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>plot_1 <span class="op">=</span> df1[</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Law Enforcement Spending Change"</span>, <span class="st">"Violent Crime Rate Change"</span>]].dropna()</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> plot_1[<span class="st">"Law Enforcement Spending Change"</span>]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> plot_1[<span class="st">"Violent Crime Rate Change"</span>]</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>plt.scatter(x, y)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>m, b <span class="op">=</span> np.polyfit(x, y, <span class="dv">1</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>plt.plot(x, m<span class="op">*</span>x <span class="op">+</span> b, color<span class="op">=</span><span class="st">"red"</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Change in Law Enforcement Spending Per Capita ($)"</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Change in Violent Offenses per 100,000"</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Changes in Police Spending and Violent Crime (2020–2025)"</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-4-output-1.png" width="605" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="779b2f09" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>file4 <span class="op">=</span> here(<span class="st">"projects/wa-state-police-social-spending/_data/change_20_25_final.csv"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>change_20_25_final <span class="op">=</span> pd.read_csv(file4)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#remove the NaNs</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>plot_2 <span class="op">=</span> change_20_25_final[</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Social Spending Change"</span>, <span class="st">"Violent Crime Rate Change"</span>]].dropna()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> plot_2[<span class="st">"Social Spending Change"</span>]</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> plot_2[<span class="st">"Violent Crime Rate Change"</span>]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>plt.scatter(x, y)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>m, b <span class="op">=</span> np.polyfit(x, y, <span class="dv">1</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>plt.plot(x, m<span class="op">*</span>x <span class="op">+</span> b, color<span class="op">=</span><span class="st">"red"</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Change in Social Spending Per Capita ($)"</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Change in Violent Offenses per 100,000"</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Changes in Social Spending and Violent Crime (2020–2025)"</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-5-output-1.png" width="605" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Both law enforcement spending and social spending have a similar pattern. Between 2020 and 2025, changes in law enforcement spending and social service spending per capita were weakly negatively correlated with changes in violent crime rates. The correlation coefficient is -0.248 for law enforcement spending and -0.220 for social spending. The correlation results suggest that counties that experience larger increases in either spending category tend to experience smaller increases in violent crime. Importantly, neither relationship is very strong and the correlations alone cannot establish that increased spending of either kind led to reductions in crime.</p>
+</section>
+<section id="result-2-the-two-types-of-spending-are-unrelated." class="level3">
+<h3 class="anchored" data-anchor-id="result-2-the-two-types-of-spending-are-unrelated.">Result 2: The two types of spending are unrelated.</h3>
+<div id="3218b22f" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>change_20_25_final[<span class="st">"Law Enforcement Spending Change"</span>].corr(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    change_20_25_final[<span class="st">"Social Spending Change"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<pre><code>np.float64(-0.02058609258802779)</code></pre>
+</div>
+</div>
+<p>The correlation coefficient between the change in law enforcement spending and the change in social spending doesn’t support the hypothesis that counties that increase law enforcement spending are also increasing social spending. Changes in both spending categories seem to be unrelated. This is important because it explains that counties are not necessarily just increasing public spending overall (if this were the case you could expect correlation here), but certain differing factors are likely driving spending in each category. My data does not explain what these factors are, or what motivates changes in either type of spending.</p>
+</section>
+<section id="result-3-social-spending-grew-more-over-the-period-2020-2025-than-police-spending" class="level3">
+<h3 class="anchored" data-anchor-id="result-3-social-spending-grew-more-over-the-period-2020-2025-than-police-spending">Result 3: Social spending grew more over the period 2020-2025 than police spending</h3>
+<div id="cebe0770" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>filezz <span class="op">=</span> here(<span class="st">"projects/wa-state-police-social-spending/_data/spending_change.csv"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>spending_change <span class="op">=</span> pd.read_csv(filezz)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#visualization of spending growth</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> spending_change[<span class="st">"Police Growth (%)"</span>]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> spending_change[<span class="st">"Social Growth (%)"</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>plt.scatter(x, y)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>plt.axline((<span class="dv">0</span>, <span class="dv">0</span>), slope<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span><span class="st">"red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Police Spending Growth (%)"</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Social Spending Growth (%)"</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"3. Police vs. Social Spending Growth (2020–2025)"</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-7-output-1.png" width="597" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>Note:</em> Importantly, spending has not yet been adjusted for inflation. This is a key next step that will bring the project towards its final version, and strengthen my analysis.</p>
+</section>
+</section>
+<section id="how-to-understand-these-results" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-understand-these-results">How to understand these results</h2>
+<p>My findings, above all, show difficulty in establishing a causal relationship between police and/or social spending and crime.</p>
+<p>Other studies have also struggled to show that one type of spending can actually meaningfully reduce crime. Amid calls to defund the police in the wake of the murder of George Floyd in 2020, some argued that defunding would spike crime. Interestingly, <span class="citation" data-cites="bump2020">(<a href="#ref-bump2020" role="doc-biblioref">Bump 2020</a>)</span>’s review of spending on state and local police over the past 60 years showed no correlation nationally between spending and crime rates. Crime rates have steadily dropped over the last 60 years as spending has increased, and yet there is no correlation between the two.</p>
+<p>Some literature asserts that increased funding is only as good as its allocation. This means that where funds are deployed and how they are used matters a lot more than sheer amount. <span class="citation" data-cites="schwartz2025">(<a href="#ref-schwartz2025" role="doc-biblioref">Schwartz 2025</a>)</span> found that there was a statistically significant relationship between the funding received by a specific unit of police and violent crime rates. As this unit’s funding increased, violent crime rates decreased. This study supports the idea that allocation is the key to using spending as a crime reduction tool. Budgets are limited and it’s essential to concentrate funds where they are most effective. My work treats “law enforcement spending” as a whole. A possible expansion of this project may break this category down into more specific channels to see if this impacts my findings.</p>
+
 
 
 </section>
-</section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bump2020" class="csl-entry" role="listitem">
+Bump, Phillip. 2020. <span>“Over the Past 60 Years, More Spending on Police Hasn’t Necessarily Meant Less Crime.”</span> In <em>The Washington Post</em>. <a href="https://www.washingtonpost.com/politics/2020/06/07/over-past-60-years-more-spending-police-hasnt-necessarily-meant-less-crime/">https://www.washingtonpost.com/politics/2020/06/07/over-past-60-years-more-spending-police-hasnt-necessarily-meant-less-crime/</a>.
+</div>
+<div id="ref-schwartz2025" class="csl-entry" role="listitem">
+Schwartz, Julie. 2025. <span>“An Investigative Analysis into the Correlation Between Police Department Budgets and Violent Crime Rates.”</span> In <em>Scholar Works - Walden University</em>. <a href="https://scholarworks.waldenu.edu/dissertations/17508/">https://scholarworks.waldenu.edu/dissertations/17508/</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
