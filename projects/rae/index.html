@@ -51,7 +51,7 @@ div.csl-indent {
 }</style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -68,7 +68,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-5d41401ef833b0b861c06ae29d74e9e5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -96,6 +96,9 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -260,15 +263,16 @@ div.csl-indent {
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Prison gerrymandering is the phenomenon of counting incarcerated individuals at the address of their carceral facility for the purpose of redistricting. The practice reflects the U.S. Census, whose “usual residence rule” stipulates that individuals be counted at “the place where they live and sleep most of the time” on Census Day. However, though counting incarcerated people at their carceral addresses is consistent with U.S. Census Bureau policy, this practice has a wide range of knock-on effects. For example, a counterfactual analysis by Remster et. al.&nbsp;revealed that prison gerrymandering inflates the influence of voters in the predominantly white counties where carceral facilities are located, while simultaneously deflating the voting power of those in the predominantly Black neighborhoods from which, by virtue of the racialized nature of American mass incarceration, incarcerated individuals tend to be drawn<span class="citation" data-cites="remster2018shifting">(<a href="#ref-remster2018shifting" role="doc-biblioref">Remster and Kramer 2018</a>)</span>. Further, since these majority white counties are typically suburban and rural, whereas the predominantly Black neighborhoods are often urban, Remster et. al.&nbsp;argue that prison gerrymandering also displaces voting power from urban areas out to suburban and rural ones<span class="citation" data-cites="remster2018shifting">(<a href="#ref-remster2018shifting" role="doc-biblioref">Remster and Kramer 2018</a>)</span>. The electoral effects of this shift remain an open question. In a study of New York State after its prohibition on prison gerrymandering, Williamson and King estimate that the state’s ban did have electoral consequences, to the benefit of state Democrats.<span class="citation" data-cites="williamson2022redistricting">(<a href="#ref-williamson2022redistricting" role="doc-biblioref">Williamson and King 2022</a>)</span> However, in their ensemble analysis on New York State maps before and after its prison gerrymandering ban, White et. al.&nbsp;assert that the legislation had very little impact on the possible electoral results.<span class="citation" data-cites="white2024prison">(<a href="#ref-white2024prison" role="doc-biblioref">White et al. 2024</a>)</span></p>
-<p>This project investigates a very similar question, asking: Would a statewide prison gerrymandering ban have a measurable impact on the number of minority black state house districts in Texas? This shift from a focus on partisan outcomes to racial ones is motivated by a few considerations: first, the availability of the counterfactual data on which the analysis is based, which includes adjusted demographic totals by Census block, but no information on adjusted electoral results. Second, this analysis is also motivated by outside research conducted by the author on detecting minority vote dilution during redistricting.</p>
-<p>Similar to Williamson and King, this project takes a counterfactual approach; using Remster et. al.’s adjusted Census block level population counts, which correctly reassign prisoners to their home counties, an ensemble method is used to determine the range of possible TX electoral maps under the original and counterfactual demographic conditions[<span class="citation" data-cites="williamson2022redistricting">Williamson and King (<a href="#ref-williamson2022redistricting" role="doc-biblioref">2022</a>)</span>]<span class="citation" data-cites="kramer2026dataset">(<a href="#ref-kramer2026dataset" role="doc-biblioref">Kramer and Wilson 2022</a>)</span>. For each possible map, the number of majority Black, majority Latino, and majority-person-of-color (POC) districts are counted, providing a plausible distribution of the number of Black and Latino districts per plan under both the original and counterfactual conditions.</p>
+<p>This project investigates a very similar question, asking: Would a statewide prison gerrymandering ban have a measurable impact on the number of minority black state house districts in Texas? This shift from a focus on partisan outcomes to racial ones is motivated by a few considerations: first, the availability of the counterfactual data on which the analysis is based, which includes reallocated demographic totals by Census block, but no information on post-reallocation electoral results. Second, this analysis is also motivated by outside research conducted by the author on detecting minority vote dilution during redistricting.</p>
+<p>Similar to Williamson and King, this project takes a counterfactual approach; using Remster et. al.’s reallocated Census block level population counts, which correctly reassign prisoners to their home counties, an ensemble method is used to determine the range of possible TX electoral maps under the original and counterfactual demographic conditions[<span class="citation" data-cites="williamson2022redistricting">Williamson and King (<a href="#ref-williamson2022redistricting" role="doc-biblioref">2022</a>)</span>]<span class="citation" data-cites="kramer2026dataset">(<a href="#ref-kramer2026dataset" role="doc-biblioref">Kramer and Wilson 2022</a>)</span>. For each possible map, the number of majority Black, majority Latino, and majority-person-of-color (POC) districts are counted, providing a plausible distribution of the number of Black and Latino districts per plan under both the original and counterfactual conditions.</p>
 <div class="callout-Results">
 <p>Initial results reveal that the distribution of minority-majority districts per plan is either not affected or is negatively affected by reallocation of incarcerated individuals . However, further investigation is necessary to verify this claim.</p>
 </div>
 </section>
 <section id="about-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-data">About the Data</h2>
-<p>This dataset contains 2020 Census demographic data at the Census block level for Texas. Each row represents a single Census block, and the dataset holds original and adjusted demographic information for all 668,757 blocks in the state. The demographics that the dataset tracks are the original and adjusted total population of a block and the total Black, White, Latino, and “other” populations, where all four categories follow the U.S. Census definitions.</p>
+<p>This dataset contains 2020 Census demographic data at the Census block level for Texas. Each row represents a single Census block, and the dataset holds original and reallocated demographic information for all 668,757 blocks in the state. The demographics that the dataset tracks are the original and reallocated total population of a block and the total Black, White, Latino, and “other” populations, where all four categories follow the U.S. Census definitions.</p>
+<p>Note that across this report the words “original” and “unadjusted” are used interchangably to refer to the unmodified version of the data that the U.S. Census releases. “Adjusted” and “reallocated” indicate the data that <span class="citation" data-cites="remster2018shifting">Remster and Kramer (<a href="#ref-remster2018shifting" role="doc-biblioref">2018</a>)</span> modified.</p>
 </section>
 <section id="the-process" class="level2">
 <h2 class="anchored" data-anchor-id="the-process">The Process</h2>
@@ -278,66 +282,246 @@ div.csl-indent {
 <h3 class="anchored" data-anchor-id="data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</h3>
 <p>To perform EDA, counterfactual data at the state house district level was merged with TX district geometry <span class="citation" data-cites="dra2020districts">(<a href="#ref-dra2020districts" role="doc-biblioref"><em>TX 2020 State House</em>, n.d.</a>)</span>. All 150 districts were accounted for after the merge.</p>
 <p>MCMC analysis was performed at the Census block level. Counterfactual data was merged with TX Census block geometry by 15-digit GEOID<span class="citation" data-cites="tlc2020blocks">(<a href="#ref-tlc2020blocks" role="doc-biblioref"><em>2020 Census Geography - Blocks</em>, n.d.</a>)</span>. No data was lost as a result of the merge.</p>
-<p>Further, in an effort to speed up running the chain, an attempt was made to aggregate Census blocks at the Census tract level, which would result in a 10-fold reduction in the number of geographic regions on which the ReCom sampling method would run. However, this methodology was revealed to have severe limitations when comparing the original and adjusted population data.</p>
+<p>Further, in an effort to speed up running the chain, an attempt was made to aggregate Census blocks at the Census tract level, which would result in a 10-fold reduction in the number of geographic regions on which the ReCom sampling method would run. However, this methodology was revealed to have severe limitations since Census tracts do not align with the existing TX State House map.</p>
 <p>The final analysis was done at the Census block level.</p>
 </section>
 <section id="exploratory-data-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h3>
-<section id="which-districts-change-drastically-after-adjustment" class="level4">
-<h4 class="anchored" data-anchor-id="which-districts-change-drastically-after-adjustment">Which districts change drastically after adjustment?</h4>
-<p>Most of the districts that are too big after reallocation are near/encompassing cities, while the ones that shrink are in rural regions. This makes sense given Remster et. al.’s conclusions. One district that seems to defy this pattern is one the top right of the state; it is too large after redistricting, but does not contain a major Texas city.</p>
-<div id="3246fe5b" class="cell" data-execution_count="4">
+<section id="which-districts-change-in-size-most-drastically-after-population-reallocation" class="level4">
+<h4 class="anchored" data-anchor-id="which-districts-change-in-size-most-drastically-after-population-reallocation">Which districts change in size most drastically after population reallocation?</h4>
+<div id="8515a4cb" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-5-output-1.png" width="456" height="443" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-5-output-1.png" width="662" height="318" class="figure-img"></p>
+<figcaption>Side-by-side maps of TX State House districts scaled by their unadjusted (left) and reallocated populations (right)</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>After reallocation, multiple districts shrink, with two extreme examples occuring in East TX, north of Houston. This suggests that these two districts may contain large prisons.</p>
 </section>
-<section id="racial-demographics-of-the-regions-most-impacted" class="level4">
-<h4 class="anchored" data-anchor-id="racial-demographics-of-the-regions-most-impacted">Racial demographics of the regions most impacted</h4>
-</section>
-<section id="black-population" class="level4">
-<h4 class="anchored" data-anchor-id="black-population">Black population</h4>
-<p>Districts that lose individuals seem to lose more Black individuals than districts that gain individuals tend to gain.</p>
-<div id="1ab878e9" class="cell" data-execution_count="6">
+<section id="what-if-we-only-look-at-the-change-in-poc-population" class="level4">
+<h4 class="anchored" data-anchor-id="what-if-we-only-look-at-the-change-in-poc-population">What if we only look at the change in POC population?</h4>
+<div id="2a63816d" class="cell fig-cap-location-bottom" data-execution_count="5">
 <div class="cell-output cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-7-output-1.png" width="662" height="463" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-6-output-1.png" width="662" height="318" class="figure-img"></p>
+<figcaption>Side-by-side maps of TX State House districts scaled by their unadjusted (left) and reallocated non-white populations (right)</figcaption>
 </figure>
 </div>
 </div>
 </div>
-</section>
-<section id="latino-population" class="level4">
-<h4 class="anchored" data-anchor-id="latino-population">Latino population</h4>
-<p>Districts that lose individuals seem to lose more Latino individuals than districts that gain individuals tend to gain. However, the increases in Latino individuals in gain districts appears to be greater than their increases in Black individuals.</p>
-<div id="69d20e76" class="cell" data-execution_count="7">
+<p>It’s hard to tell if anything changes!</p>
+<section id="lets-try-and-make-this-a-little-clearer" class="level5">
+<h5 class="anchored" data-anchor-id="lets-try-and-make-this-a-little-clearer">Lets try and make this a little clearer</h5>
+<div id="43092511" class="cell fig-cap-location-bottom" data-execution_count="6">
 <div class="cell-output cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-8-output-1.png" width="668" height="463" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-7-output-1.png" width="544" height="409" class="figure-img"></p>
+<figcaption>TX State House districts shaded by the change in their non-white popluations after reallocation</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>Those same two extreme cases in East TX also see the largest decrease in specifically POC individuals after reacllocation. This suggests that the prisons in these two districts may contain large absolute POC populations.</p>
 </section>
-<section id="non-white-population" class="level4">
-<h4 class="anchored" data-anchor-id="non-white-population">Non-white population</h4>
-<p>Loss districts can lose up to over 8,000 POC individuals, while gain districts only gain a fraction of that value at most.</p>
-<div id="4a2f752c" class="cell" data-execution_count="8">
+</section>
+<section id="do-the-districts-with-the-largest-decreases-in-poc-after-reallocation-contain-prisons" class="level4">
+<h4 class="anchored" data-anchor-id="do-the-districts-with-the-largest-decreases-in-poc-after-reallocation-contain-prisons">Do the districts with the largest decreases in POC after reallocation contain prisons?</h4>
+<div id="02805c09" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-9-output-1.png" width="698" height="463" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-9-output-1.png" width="544" height="409" class="figure-img"></p>
+<figcaption>TX State House districts shaded by the change in their non-white popluations after reallocation with two state prisons, H. H. Coffield and W. J. Estelle, locations overlaid</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Because gain districts receive far fewer Black/Latino/POC individuals than loss districts lose, its unclear whether the number of majority-minority districts is likely to shift between the original and adjusted sample maps.</p>
+<p>The red dots show the two of the largest state prisons in TX, the H. H. Coffield Unit in Tenessee Colony, TX and The W. J. Estelle Unit in Hunstville, TX. They’re clearly contained within the boundaries of the extreme districts in East TX, confirming the hypothesis that the districts with the largest prisons see extreme change in their POC population after reallocation.</p>
+</section>
+<section id="does-reallocation-change-the-number-of-minority-majority-districts-in-the-current-map" class="level4">
+<h4 class="anchored" data-anchor-id="does-reallocation-change-the-number-of-minority-majority-districts-in-the-current-map">Does reallocation change the number of minority-majority districts in the current map?</h4>
+<p>However, knowing that prison-containing districts lose up to 10,000 POC individuals after reallocation gives us no information about the electoral consequences of this population redistribution. Let’s examine the number of majority-minority districts that this current map contains before and after population reallocation.</p>
+<div class="cell" data-tbl-cap="Table of the number of Black-, Latino-, and non-white-majority TX State House districts for the unadjusted and reallocated population data" data-execution_count="11">
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div id="icrirejhcd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>
+#icrirejhcd table {
+          font-family: var(--gt-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif);
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+#icrirejhcd {
+  --_gt-background: var(--gt-table-background-color, var(--gt-color-background, #FFFFFF));
+  --_gt-border: var(--gt-color-border, #D3D3D3);
+  --_gt-border-strong: var(--gt-color-border-strong, #A8A8A8);
+  --_gt-stripe: var(--gt-color-stripe, #F4F4F4);
+  --_gt-text-dark: var(--gt-table-font-color, var(--gt-color-foreground, #333333));
+  --_gt-text-light: var(--gt-table-font-color-light, #FFFFFF);
+  --_gt-font-color-table: var(--_gt-text-dark);
+  --_gt-font-color-heading: var(--_gt-text-dark);
+  --_gt-font-color-column-labels: var(--_gt-text-dark);
+  --_gt-font-color-row-group: var(--_gt-text-dark);
+  --_gt-font-color-stub: var(--_gt-text-dark);
+  --_gt-font-color-stub-row-group: var(--_gt-text-dark);
+  --_gt-font-color-summary-row: var(--_gt-text-dark);
+  --_gt-font-color-grand-summary-row: var(--_gt-text-dark);
+  --_gt-font-color-footnotes: var(--_gt-text-dark);
+  --_gt-font-color-source-notes: var(--_gt-text-dark);
+  --_gt-font-color-row-striping: var(--_gt-text-dark);
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  #icrirejhcd {
+    --_gt-background: light-dark(var(--gt-table-background-color, var(--gt-color-background, #FFFFFF)), var(--gt-table-background-color, var(--gt-color-background, #1E1E1E)));
+    --_gt-border: light-dark(var(--gt-color-border, #D3D3D3), var(--gt-color-border, #4A4A4A));
+    --_gt-border-strong: light-dark(var(--gt-color-border-strong, #A8A8A8), var(--gt-color-border-strong, #6E6E6E));
+    --_gt-stripe: light-dark(var(--gt-color-stripe, #F4F4F4), var(--gt-color-stripe, #2A2A2A));
+    --_gt-text-dark: light-dark(var(--gt-table-font-color, var(--gt-color-foreground, #333333)), var(--gt-table-font-color, #333333));
+    --_gt-text-light: light-dark(var(--gt-table-font-color-light, #FFFFFF), var(--gt-table-font-color-light, var(--gt-color-foreground, #E0E0E0)));
+    --_gt-font-color-table: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+    --_gt-font-color-heading: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+    --_gt-font-color-column-labels: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+    --_gt-font-color-row-group: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+    --_gt-font-color-stub: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+    --_gt-font-color-stub-row-group: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+    --_gt-font-color-summary-row: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+    --_gt-font-color-grand-summary-row: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+    --_gt-font-color-footnotes: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+    --_gt-font-color-source-notes: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+    --_gt-font-color-row-striping: light-dark(var(--_gt-text-dark), var(--_gt-text-light));
+  }
+}
+
+@layer {
+  body[data-jp-theme-light="false"] #icrirejhcd,
+  body.vscode-dark #icrirejhcd,
+  body.vscode-high-contrast:not(.vscode-high-contrast-light) #icrirejhcd,
+  body.quarto-dark #icrirejhcd,
+  [data-bs-theme="dark"] #icrirejhcd,
+  body.dark-theme[data-theme="dark"] #icrirejhcd {
+    color-scheme: dark;
+  }
+  body[data-jp-theme-light="true"] #icrirejhcd,
+  body.vscode-light #icrirejhcd,
+  body.vscode-high-contrast-light #icrirejhcd,
+  body.quarto-light #icrirejhcd,
+  [data-bs-theme="light"] #icrirejhcd,
+  body.light-theme[data-theme="light"] #icrirejhcd {
+    color-scheme: light;
+  }
+}
+
+@scope (body[data-jp-theme-light="false"], body.vscode-dark, body.vscode-high-contrast:not(.vscode-high-contrast-light), body.quarto-dark, [data-bs-theme="dark"], body.dark-theme[data-theme="dark"]) {
+  #icrirejhcd {
+    color-scheme: dark;
+  }
+}
+
+@scope (body[data-jp-theme-light="true"], body.vscode-light, body.vscode-high-contrast-light, body.quarto-light, [data-bs-theme="light"], body.light-theme[data-theme="light"]) {
+  #icrirejhcd {
+    color-scheme: light;
+  }
+}
+
+#icrirejhcd thead, #icrirejhcd tbody, #icrirejhcd tfoot, #icrirejhcd tr, #icrirejhcd td, #icrirejhcd th { border-style: none; }
+#icrirejhcd tr { background-color: transparent; }
+#icrirejhcd p { margin: 0; padding: 0; }
+ #icrirejhcd .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: var(--gt-table-margin-left, auto); margin-right: var(--gt-table-margin-right, auto); color: var(--_gt-font-color-table); font-size: var(--gt-table-font-size, var(--gt-font-size, 16px)); font-weight: var(--gt-table-font-weight, normal); font-style: var(--gt-table-font-style, normal); background-color: var(--_gt-background); width: var(--gt-table-width, auto); border-top-style: var(--gt-table-border-top-style, solid); border-top-width: var(--gt-table-border-top-width, 2px); border-top-color: var(--gt-table-border-top-color, var(--_gt-border-strong)); border-right-style: var(--gt-table-border-right-style, none); border-right-width: var(--gt-table-border-right-width, 2px); border-right-color: var(--gt-table-border-right-color, var(--_gt-border)); border-bottom-style: var(--gt-table-border-bottom-style, solid); border-bottom-width: var(--gt-table-border-bottom-width, 2px); border-bottom-color: var(--gt-table-border-bottom-color, var(--_gt-border-strong)); border-left-style: var(--gt-table-border-left-style, none); border-left-width: var(--gt-table-border-left-width, 2px); border-left-color: var(--gt-table-border-left-color, var(--_gt-border)); }
+ #icrirejhcd .gt_caption { padding-top: 4px; padding-bottom: 4px; }
+ #icrirejhcd .gt_title { color: var(--_gt-font-color-heading); font-size: var(--gt-heading-title-font-size, 125%); font-weight: var(--gt-heading-title-font-weight, initial); padding-top: var(--gt-heading-padding, 4px); padding-bottom: var(--gt-heading-padding, 4px); padding-left: var(--gt-heading-padding-horizontal, 5px); padding-right: var(--gt-heading-padding-horizontal, 5px); border-bottom-color: var(--_gt-background); border-bottom-width: 0; }
+ #icrirejhcd .gt_subtitle { color: var(--_gt-font-color-heading); font-size: var(--gt-heading-subtitle-font-size, 85%); font-weight: var(--gt-heading-subtitle-font-weight, initial); padding-top: calc(var(--gt-heading-padding, 4px) - 1px); padding-bottom: calc(var(--gt-heading-padding, 4px) + 1px); padding-left: var(--gt-heading-padding-horizontal, 5px); padding-right: var(--gt-heading-padding-horizontal, 5px); border-top-color: var(--_gt-background); border-top-width: 0; }
+ #icrirejhcd .gt_heading { background-color: var(--gt-heading-background-color, var(--_gt-background)); text-align: var(--gt-heading-align, center); border-bottom-color: var(--_gt-background); border-left-style: var(--gt-heading-border-lr-style, none); border-left-width: var(--gt-heading-border-lr-width, 1px); border-left-color: var(--gt-heading-border-lr-color, var(--_gt-border)); border-right-style: var(--gt-heading-border-lr-style, none); border-right-width: var(--gt-heading-border-lr-width, 1px); border-right-color: var(--gt-heading-border-lr-color, var(--_gt-border)); }
+ #icrirejhcd .gt_bottom_border { border-bottom-style: var(--gt-heading-border-bottom-style, solid); border-bottom-width: var(--gt-heading-border-bottom-width, 2px); border-bottom-color: var(--gt-heading-border-bottom-color, var(--_gt-border)); }
+ #icrirejhcd .gt_col_headings { border-top-style: var(--gt-column-labels-border-top-style, solid); border-top-width: var(--gt-column-labels-border-top-width, 2px); border-top-color: var(--gt-column-labels-border-top-color, var(--_gt-border)); border-bottom-style: var(--gt-column-labels-border-bottom-style, solid); border-bottom-width: var(--gt-column-labels-border-bottom-width, 2px); border-bottom-color: var(--gt-column-labels-border-bottom-color, var(--_gt-border)); border-left-style: var(--gt-column-labels-border-lr-style, none); border-left-width: var(--gt-column-labels-border-lr-width, 1px); border-left-color: var(--gt-column-labels-border-lr-color, var(--_gt-border)); border-right-style: var(--gt-column-labels-border-lr-style, none); border-right-width: var(--gt-column-labels-border-lr-width, 1px); border-right-color: var(--gt-column-labels-border-lr-color, var(--_gt-border)); }
+ #icrirejhcd .gt_col_heading { color: var(--_gt-font-color-column-labels); background-color: var(--gt-column-labels-background-color, var(--_gt-background)); font-size: var(--gt-column-labels-font-size, 100%); font-weight: var(--gt-column-labels-font-weight, normal); text-transform: var(--gt-column-labels-text-transform, inherit); border-left-style: var(--gt-column-labels-vlines-style, none); border-left-width: var(--gt-column-labels-vlines-width, 1px); border-left-color: var(--gt-column-labels-vlines-color, var(--_gt-border)); border-right-style: var(--gt-column-labels-vlines-style, none); border-right-width: var(--gt-column-labels-vlines-width, 1px); border-right-color: var(--gt-column-labels-vlines-color, var(--_gt-border)); vertical-align: bottom; padding-top: var(--gt-column-labels-padding, 5px); padding-bottom: calc(var(--gt-column-labels-padding, 5px) + 1px); padding-left: var(--gt-column-labels-padding-horizontal, 5px); padding-right: var(--gt-column-labels-padding-horizontal, 5px); overflow-x: hidden; }
+ #icrirejhcd .gt_column_spanner_outer { color: var(--_gt-font-color-column-labels); background-color: var(--gt-column-labels-background-color, var(--_gt-background)); font-size: var(--gt-column-labels-font-size, 100%); font-weight: var(--gt-column-labels-font-weight, normal); text-transform: var(--gt-column-labels-text-transform, inherit); padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #icrirejhcd .gt_column_spanner_outer:first-child { padding-left: 0; }
+ #icrirejhcd .gt_column_spanner_outer:last-child { padding-right: 0; }
+ #icrirejhcd .gt_column_spanner { border-bottom-style: var(--gt-column-labels-border-bottom-style, solid); border-bottom-width: var(--gt-column-labels-border-bottom-width, 2px); border-bottom-color: var(--gt-column-labels-border-bottom-color, var(--_gt-border)); vertical-align: bottom; padding-top: var(--gt-column-labels-padding, 5px); padding-bottom: var(--gt-column-labels-padding, 5px); overflow-x: hidden; display: inline-block; width: 100%; }
+ #icrirejhcd .gt_spanner_row { border-bottom-style: hidden; }
+ #icrirejhcd .gt_group_heading { padding-top: var(--gt-row-group-padding, 8px); padding-bottom: var(--gt-row-group-padding, 8px); padding-left: var(--gt-row-group-padding-horizontal, 5px); padding-right: var(--gt-row-group-padding-horizontal, 5px); color: var(--_gt-font-color-row-group); background-color: var(--gt-row-group-background-color, var(--_gt-background)); font-size: var(--gt-row-group-font-size, 100%); font-weight: var(--gt-row-group-font-weight, initial); text-transform: var(--gt-row-group-text-transform, inherit); border-top-style: var(--gt-row-group-border-top-style, solid); border-top-width: var(--gt-row-group-border-top-width, 2px); border-top-color: var(--gt-row-group-border-top-color, var(--_gt-border)); border-bottom-style: var(--gt-row-group-border-bottom-style, solid); border-bottom-width: var(--gt-row-group-border-bottom-width, 2px); border-bottom-color: var(--gt-row-group-border-bottom-color, var(--_gt-border)); border-left-style: var(--gt-row-group-border-left-style, none); border-left-width: var(--gt-row-group-border-left-width, 1px); border-left-color: var(--gt-row-group-border-left-color, var(--_gt-border)); border-right-style: var(--gt-row-group-border-right-style, none); border-right-width: var(--gt-row-group-border-right-width, 1px); border-right-color: var(--gt-row-group-border-right-color, var(--_gt-border)); vertical-align: middle; text-align: left; }
+ #icrirejhcd .gt_empty_group_heading { padding: 0.5px; color: var(--_gt-font-color-row-group); background-color: var(--gt-row-group-background-color, var(--_gt-background)); font-size: var(--gt-row-group-font-size, 100%); font-weight: var(--gt-row-group-font-weight, initial); border-top-style: var(--gt-row-group-border-top-style, solid); border-top-width: var(--gt-row-group-border-top-width, 2px); border-top-color: var(--gt-row-group-border-top-color, var(--_gt-border)); border-bottom-style: var(--gt-row-group-border-bottom-style, solid); border-bottom-width: var(--gt-row-group-border-bottom-width, 2px); border-bottom-color: var(--gt-row-group-border-bottom-color, var(--_gt-border)); vertical-align: middle; }
+ #icrirejhcd .gt_from_md> :first-child { margin-top: 0; }
+ #icrirejhcd .gt_from_md> :last-child { margin-bottom: 0; }
+ #icrirejhcd .gt_row { padding-top: var(--gt-data-row-padding, 8px); padding-bottom: var(--gt-data-row-padding, 8px); padding-left: var(--gt-data-row-padding-horizontal, 5px); padding-right: var(--gt-data-row-padding-horizontal, 5px); margin: 10px; border-top-style: var(--gt-table-body-hlines-style, solid); border-top-width: var(--gt-table-body-hlines-width, 1px); border-top-color: var(--gt-table-body-hlines-color, var(--_gt-border)); border-left-style: var(--gt-table-body-vlines-style, none); border-left-width: var(--gt-table-body-vlines-width, 1px); border-left-color: var(--gt-table-body-vlines-color, var(--_gt-border)); border-right-style: var(--gt-table-body-vlines-style, none); border-right-width: var(--gt-table-body-vlines-width, 1px); border-right-color: var(--gt-table-body-vlines-color, var(--_gt-border)); vertical-align: middle; overflow-x: hidden; }
+ #icrirejhcd .gt_stub { color: var(--_gt-font-color-stub); background-color: var(--gt-stub-background-color, var(--_gt-background)); font-size: var(--gt-stub-font-size, 100%); font-weight: var(--gt-stub-font-weight, initial); text-transform: var(--gt-stub-text-transform, inherit); border-right-style: var(--gt-stub-border-style, solid); border-right-width: var(--gt-stub-border-width, 2px); border-right-color: var(--gt-stub-border-color, var(--_gt-border)); padding-left: var(--gt-data-row-padding-horizontal, 5px); padding-right: var(--gt-data-row-padding-horizontal, 5px); }
+ #icrirejhcd .gt_indent_1 { text-indent: var(--gt-stub-indent-length, 5px); }
+ #icrirejhcd .gt_indent_2 { text-indent: calc(var(--gt-stub-indent-length, 5px) * 2); }
+ #icrirejhcd .gt_indent_3 { text-indent: calc(var(--gt-stub-indent-length, 5px) * 3); }
+ #icrirejhcd .gt_indent_4 { text-indent: calc(var(--gt-stub-indent-length, 5px) * 4); }
+ #icrirejhcd .gt_indent_5 { text-indent: calc(var(--gt-stub-indent-length, 5px) * 5); }
+ #icrirejhcd .gt_stub_row_group { color: var(--_gt-font-color-stub-row-group); background-color: var(--gt-stub-row-group-background-color, var(--_gt-background)); font-size: var(--gt-stub-row-group-font-size, 100%); font-weight: var(--gt-stub-row-group-font-weight, initial); text-transform: var(--gt-stub-row-group-text-transform, inherit); border-right-style: var(--gt-stub-row-group-border-style, solid); border-right-width: var(--gt-stub-row-group-border-width, 2px); border-right-color: var(--gt-stub-row-group-border-color, var(--_gt-border)); padding-left: var(--gt-row-group-padding-horizontal, 5px); padding-right: var(--gt-row-group-padding-horizontal, 5px); vertical-align: top; }
+ #icrirejhcd .gt_row_group_first td { border-top-width: var(--gt-row-group-border-top-width, 2px); }
+ #icrirejhcd .gt_row_group_first th { border-top-width: var(--gt-row-group-border-top-width, 2px); }
+ #icrirejhcd .gt_striped { color: var(--_gt-font-color-row-striping); background-color: var(--gt-row-striping-background-color, var(--_gt-stripe)); }
+ #icrirejhcd .gt_table_body { border-top-style: var(--gt-table-body-border-top-style, solid); border-top-width: var(--gt-table-body-border-top-width, 2px); border-top-color: var(--gt-table-body-border-top-color, var(--_gt-border)); border-bottom-style: var(--gt-table-body-border-bottom-style, solid); border-bottom-width: var(--gt-table-body-border-bottom-width, 2px); border-bottom-color: var(--gt-table-body-border-bottom-color, var(--_gt-border)); }
+ #icrirejhcd .gt_summary_row { color: var(--_gt-font-color-summary-row); background-color: var(--gt-summary-row-background-color, var(--_gt-background)); text-transform: var(--gt-summary-row-text-transform, inherit); padding-top: var(--gt-summary-row-padding, 8px); padding-bottom: var(--gt-summary-row-padding, 8px); padding-left: var(--gt-summary-row-padding-horizontal, 5px); padding-right: var(--gt-summary-row-padding-horizontal, 5px); }
+ #icrirejhcd .gt_first_summary_row { border-top-style: var(--gt-summary-row-border-style, solid); border-top-width: var(--gt-summary-row-border-width, 2px); border-top-color: var(--gt-summary-row-border-color, var(--_gt-border)); }
+ #icrirejhcd .gt_last_summary_row_top { border-bottom-style: var(--gt-summary-row-border-style, solid); border-bottom-width: var(--gt-summary-row-border-width, 2px); border-bottom-color: var(--gt-summary-row-border-color, var(--_gt-border)); }
+ #icrirejhcd .gt_grand_summary_row { color: var(--_gt-font-color-grand-summary-row); background-color: var(--gt-grand-summary-row-background-color, var(--_gt-background)); text-transform: var(--gt-grand-summary-row-text-transform, inherit); padding-top: var(--gt-grand-summary-row-padding, 8px); padding-bottom: var(--gt-grand-summary-row-padding, 8px); padding-left: var(--gt-grand-summary-row-padding-horizontal, 5px); padding-right: var(--gt-grand-summary-row-padding-horizontal, 5px); }
+ #icrirejhcd .gt_first_grand_summary_row_bottom { border-top-style: var(--gt-grand-summary-row-border-style, double); border-top-width: var(--gt-grand-summary-row-border-width, 6px); border-top-color: var(--gt-grand-summary-row-border-color, var(--_gt-border)); }
+ #icrirejhcd .gt_last_grand_summary_row_top { border-bottom-style: var(--gt-grand-summary-row-border-style, double); border-bottom-width: var(--gt-grand-summary-row-border-width, 6px); border-bottom-color: var(--gt-grand-summary-row-border-color, var(--_gt-border)); }
+ #icrirejhcd .gt_sourcenotes { color: var(--_gt-font-color-source-notes); background-color: var(--gt-source-notes-background-color, var(--_gt-background)); border-bottom-style: var(--gt-source-notes-border-bottom-style, none); border-bottom-width: var(--gt-source-notes-border-bottom-width, 2px); border-bottom-color: var(--gt-source-notes-border-bottom-color, var(--_gt-border)); border-left-style: var(--gt-source-notes-border-lr-style, none); border-left-width: var(--gt-source-notes-border-lr-width, 2px); border-left-color: var(--gt-source-notes-border-lr-color, var(--_gt-border)); border-right-style: var(--gt-source-notes-border-lr-style, none); border-right-width: var(--gt-source-notes-border-lr-width, 2px); border-right-color: var(--gt-source-notes-border-lr-color, var(--_gt-border)); }
+ #icrirejhcd .gt_sourcenote { font-size: var(--gt-source-notes-font-size, 90%); padding-top: var(--gt-source-notes-padding, 4px); padding-bottom: var(--gt-source-notes-padding, 4px); padding-left: var(--gt-source-notes-padding-horizontal, 5px); padding-right: var(--gt-source-notes-padding-horizontal, 5px); text-align: left; }
+ #icrirejhcd .gt_left { text-align: left; }
+ #icrirejhcd .gt_center { text-align: center; }
+ #icrirejhcd .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
+ #icrirejhcd .gt_font_normal { font-weight: normal; }
+ #icrirejhcd .gt_font_bold { font-weight: bold; }
+ #icrirejhcd .gt_font_italic { font-style: italic; }
+ #icrirejhcd .gt_super { font-size: 65%; }
+ #icrirejhcd .gt_footnotes { color: var(--_gt-font-color-footnotes); background-color: var(--gt-footnotes-background-color, var(--_gt-background)); border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #icrirejhcd .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
+ #icrirejhcd .gt_sourcenotes { color: var(--_gt-font-color-source-notes); background-color: var(--gt-source-notes-background-color, var(--_gt-background)); border-bottom-style: var(--gt-source-notes-border-bottom-style, none); border-bottom-width: var(--gt-source-notes-border-bottom-width, 2px); border-bottom-color: var(--gt-source-notes-border-bottom-color, var(--_gt-border)); border-left-style: var(--gt-source-notes-border-lr-style, none); border-left-width: var(--gt-source-notes-border-lr-width, 2px); border-left-color: var(--gt-source-notes-border-lr-color, var(--_gt-border)); border-right-style: var(--gt-source-notes-border-lr-style, none); border-right-width: var(--gt-source-notes-border-lr-width, 2px); border-right-color: var(--gt-source-notes-border-lr-color, var(--_gt-border)); }
+ #icrirejhcd .gt_sourcenote { font-size: var(--gt-source-notes-font-size, 90%); padding-top: var(--gt-source-notes-padding, 4px); padding-bottom: var(--gt-source-notes-padding, 4px); padding-left: var(--gt-source-notes-padding-horizontal, 5px); padding-right: var(--gt-source-notes-padding-horizontal, 5px); text-align: left; }
+ #icrirejhcd .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
+ #icrirejhcd .gt_asterisk { font-size: 100%; vertical-align: 0; }
+ #icrirejhcd .gt_table a { color: inherit; font-weight: inherit; text-decoration: underline; text-underline-position: under; text-underline-offset: auto; }
+
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" aria-labelledby="title" data-quarto-bootstrap="false">
+<caption>Table of the number of Black-, Latino-, and non-white-majority TX State House districts for the unadjusted and reallocated population data</caption>
+<thead>
+<tr class="gt_heading header">
+<td colspan="3" id="title" class="gt_heading gt_title gt_font_normal">Majority-Minority District Count</td>
+</tr>
+<tr class="gt_col_headings even">
+<th id="Demographic" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Demographic</th>
+<th id="Actual" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Actual</th>
+<th id="Reallocated" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Reallocated</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Demographic">Black</td>
+<td class="gt_row gt_right" headers="Actual">1</td>
+<td class="gt_row gt_right" headers="Reallocated">1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Demographic">Latino</td>
+<td class="gt_row gt_right" headers="Actual">40</td>
+<td class="gt_row gt_right" headers="Reallocated">40</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Demographic">POC</td>
+<td class="gt_row gt_right" headers="Actual">90</td>
+<td class="gt_row gt_right" headers="Reallocated">90</td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+</div>
+<p>It appears that there is no change in the number of Black-, Latino-, and minority-majority districts in the current TX State House map across the two population datasets. So, going forward, I hypothesize that reallocation will have no effect on distribution of Black-, Latino-, and minority-majority district counts for <strong>all possible</strong> TX State House maps.</p>
 </section>
 </section>
 </section>
@@ -349,36 +533,36 @@ div.csl-indent {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="results/adjusted/map_images/Map_0_adj.png" class="img-fluid figure-img" width="450"></p>
-<figcaption>Adjusted Map (Step 0)</figcaption>
+<figcaption>Map created with reallocated data (Step 0)</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="results/adjusted/map_images/Map_4000_adj.png" class="img-fluid figure-img" width="450"></p>
-<figcaption>Adjusted Map (Step 4,000)</figcaption>
+<figcaption>Map created with reallocated data (Step 4,000)</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="results/adjusted/map_images/Map_8000_adj.png" class="img-fluid figure-img" width="450"></p>
-<figcaption>Adjusted Map (Step 8,000)</figcaption>
+<figcaption>Map created with reallocated data (Step 8,000)</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="results/adjusted/map_images/Map_12000_adj.png" class="img-fluid figure-img" width="450"></p>
-<figcaption>Adjusted Map (Step 12,000)</figcaption>
+<figcaption>Map created with reallocated data (Step 12,000)</figcaption>
 </figure>
 </div>
 <p>A sample of plausible 2020 TX state house district maps. :::</p>
 </section>
 <section id="distribution-of-several-different-features-of-simulated-maps" class="level4">
 <h4 class="anchored" data-anchor-id="distribution-of-several-different-features-of-simulated-maps">Distribution of several different features of simulated maps</h4>
-<p>We see that the distribution of the total Black-majority districts in a plan does not differ visually between the samples created via the adjusted and non-adjusted data.</p>
+<p>We see that the distribution of the total Black-majority districts in a plan does not differ visually between the samples created via the reallocated and unadjusted data.</p>
 <p><img src="results/Black-maj_distribution.png" class="img-fluid"></p>
-<p>Likewise, the distribution of the total Latino-majority districts in a plan for the non-adjusted sample is shifted rightward from that of its adjusted counterpart. That is, it appears that the plans created with the non-adjusted population data produce greater numbers of majority Latino districts, more often.</p>
+<p>Likewise, the distribution of the total Latino-majority districts in a plan for the unadjusted sample is shifted rightward from that of its reallocated counterpart. That is, it appears that the plans created with the unadjusted population data produce greater numbers of majority Latino districts, more often.</p>
 <p><img src="results/Latino-maj_distribution.png" class="img-fluid"></p>
-<p>A similar pattern repeats for the distribution of POC-majority districts. The sampled plans created using the adjusted population data seem to allocate fewer majority POC districts than the sampled plans created using the non-adjusted data.</p>
+<p>A similar pattern repeats for the distribution of POC-majority districts. The sampled plans created using the reallocated population data seem to allocate fewer majority POC districts than the sampled plans created using the unadjusted data.</p>
 <p><img src="results/POC-maj_distribution.png" class="img-fluid"></p>
 <p>Together these results indicate that the occurrence of prison gerrymandering may have little effect or even a positive effect on the prevalence of majority-minority state house districts in TX. However, since these conclusions contradict this project’s initial hypothesis, further investigation must be completed to verify these results.</p>
 

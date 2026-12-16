@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-5d41401ef833b0b861c06ae29d74e9e5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -276,7 +276,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="section" class="level3">
 <h3 class="anchored" data-anchor-id="section">2020-2025</h3>
 <p>Previously I analyzed 2025 data. To add a dimension for further analysis, I am expanding my dataset to 2020-2025.</p>
-<div id="b4cd3c19" class="cell" data-execution_count="1">
+<div id="e3b0ae92" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -285,14 +285,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="expand-spending-data-to-2020-2025" class="level3">
 <h3 class="anchored" data-anchor-id="expand-spending-data-to-2020-2025">Expand spending data to 2020-2025</h3>
-<div id="bc20518b" class="cell" data-execution_count="2">
+<div id="ae82e82b" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>file_lawenf_2 <span class="op">=</span> here(<span class="st">"projects/wa-state-police-social-spending/_data/le_20-25.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>le_spending_2020_2025 <span class="op">=</span> pd.read_csv(file_lawenf_2, skiprows<span class="op">=</span><span class="dv">6</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>file_social_2 <span class="op">=</span> here(<span class="st">"projects/wa-state-police-social-spending/_data/social_20-25.csv"</span>)</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>social_spending_2020_2025 <span class="op">=</span> pd.read_csv(file_social_2, skiprows<span class="op">=</span><span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="631b94ab" class="cell" data-execution_count="3">
+<div id="7d47edf7" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#sort into only counties for law enforcement spending data</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>le_spending_2020_2025 <span class="op">=</span> le_spending_2020_2025[le_spending_2020_2025[<span class="st">"Governments/$ Dollars"</span>].<span class="bu">str</span>.endswith(<span class="st">"County"</span>, na<span class="op">=</span><span class="va">False</span>)]</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -305,7 +305,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#39 counties total in WA</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#len(social_spending_2020_2025) #output is 39!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="9b7e5de3" class="cell" data-execution_count="4">
+<div id="301f12c9" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#cleaning dollar values in the spending data</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> year <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2020</span>, <span class="dv">2026</span>):</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    col <span class="op">=</span> <span class="bu">str</span>(year)</span>
@@ -331,7 +331,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    ) <span class="co">#some unexpected values in the dollar column, so replacing these with NaN</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>I also cleaned the dollar amounts in the spending data so that each observation would be classified as an integer/float and it would be possible to sum values together. Finally, there were some observations in the spending data that were listed as “No filing” or “Pending revision” as of November 23, 2026. In the 2024 data for both law enforcement and social services spending, there was one county that was pending revision. In the 2021 data, there was one county pending revision. In the 2025 data, there was one county pending revision and three counties with no filing. I handled this by assigning these observations as NaN. This ensured that these counties could be included in the dataset, but that missing values would not impede the analysis.</p>
-<div id="a162d2ef" class="cell" data-execution_count="5">
+<div id="95a51ec1" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#keep county and year columbs</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>years <span class="op">=</span> [<span class="bu">str</span>(year) <span class="cf">for</span> year <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2020</span>, <span class="dv">2026</span>)]</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -375,7 +375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="population" class="level3">
 <h3 class="anchored" data-anchor-id="population">Population</h3>
-<div id="f603c5ac" class="cell" data-execution_count="6">
+<div id="3765d394" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#import population data</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>file_pop <span class="op">=</span> here(<span class="st">"projects/wa-state-police-social-spending/_data/populations.csv"</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>population <span class="op">=</span> pd.read_csv(file_pop)</span>
@@ -479,7 +479,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="crime" class="level3">
 <h3 class="anchored" data-anchor-id="crime">Crime</h3>
-<div id="70758b17" class="cell" data-execution_count="7">
+<div id="297f9881" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>file_crime_2020 <span class="op">=</span> here(<span class="st">"projects/wa-state-police-social-spending/_data/crime_2020.csv"</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>crime_2020 <span class="op">=</span> pd.read_csv(file_crime_2020)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>file_crime_2021 <span class="op">=</span> here(<span class="st">"projects/wa-state-police-social-spending/_data/crime_2021.csv"</span>)</span>
@@ -597,7 +597,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="join-crime-spending-population" class="level3">
 <h3 class="anchored" data-anchor-id="join-crime-spending-population">Join crime, spending, population</h3>
-<div id="877cbde4" class="cell" data-execution_count="8">
+<div id="60cc1b16" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#rm existing crime columns before merging</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>crime_cols <span class="op">=</span> [</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Violent Offenses"</span>,</span>
@@ -615,7 +615,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    how<span class="op">=</span><span class="st">"left"</span>,</span>
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    validate<span class="op">=</span><span class="st">"one_to_one"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="188f8ea6" class="cell" data-execution_count="9">
+<div id="aa00b1f2" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#adding per capita spending and offenses per 100k (crime rate)</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#law enforcement spending pc</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>county_data[<span class="st">"Law Enforcement Spending Per Capita"</span>] <span class="op">=</span> (</span>
@@ -637,7 +637,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>county_data[<span class="st">"Other Offenses Per 100k (crime rate)"</span>] <span class="op">=</span> (</span>
 <span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    county_data[<span class="st">"Other Offenses"</span>] <span class="op">/</span> county_data[<span class="st">"Population"</span>] <span class="op">*</span> <span class="dv">100000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="d2f3e64d" class="cell" data-execution_count="10">
+<div id="7dabc07e" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#this kept failing </span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -666,7 +666,7 @@ Directory exists: True</code></pre>
 </section>
 <section id="do-counties-that-increase-police-spending-experience-changes-in-violent-crime" class="level2">
 <h2 class="anchored" data-anchor-id="do-counties-that-increase-police-spending-experience-changes-in-violent-crime">Do counties that increase police spending experience changes in violent crime?</h2>
-<div id="79b55bbc" class="cell" data-execution_count="11">
+<div id="e1365691" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#select 2020 and 2025 data</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>change_20_25 <span class="op">=</span> county_data[</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    county_data[<span class="st">"Year"</span>].isin([<span class="dv">2020</span>, <span class="dv">2025</span>])].copy()</span>
@@ -695,7 +695,7 @@ Directory exists: True</code></pre>
 <span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>change_20_25 <span class="op">=</span> change_20_25.reset_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="d0e9dbba" class="cell" data-execution_count="12">
+<div id="aa8222d0" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>change_20_25</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
 <div>
@@ -1241,7 +1241,7 @@ Directory exists: True</code></pre>
 </div>
 </div>
 </div>
-<div id="2f26ae5a" class="cell" data-execution_count="13">
+<div id="8ca428be" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#remove the NaNs</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>plot_1 <span class="op">=</span> change_20_25[</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Law Enforcement Spending Change"</span>, <span class="st">"Violent Crime Rate Change"</span>]].dropna()</span>
@@ -1269,7 +1269,7 @@ Directory exists: True</code></pre>
 </div>
 </div>
 </div>
-<div id="9627faa0" class="cell" data-execution_count="14">
+<div id="c8dc9e3c" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#calc correlation</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>change_20_25[<span class="st">"Law Enforcement Spending Change"</span>].corr(</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    change_20_25[<span class="st">"Violent Crime Rate Change"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1280,7 +1280,7 @@ Directory exists: True</code></pre>
 <p>Counties ounties with larger increases in law enforcement spending per capita tended to experience smaller increases, or larger decreases, in violent crime rates between 2020 and 2025.</p>
 <section id="which-counties-influence-plot-1-the-most" class="level3">
 <h3 class="anchored" data-anchor-id="which-counties-influence-plot-1-the-most">Which counties influence Plot 1 the most?</h3>
-<div id="99d8d4af" class="cell" data-execution_count="15">
+<div id="1e7ccb0b" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>change_20_25[</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"County"</span>, <span class="st">"Law Enforcement Spending Change"</span>, <span class="st">"Violent Crime Rate Change"</span>]].sort_values(<span class="st">"Law Enforcement Spending Change"</span>, ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="15">
@@ -1374,7 +1374,7 @@ Directory exists: True</code></pre>
 </section>
 <section id="do-counties-that-increase-social-service-spending-experience-changes-in-violent-crime" class="level2">
 <h2 class="anchored" data-anchor-id="do-counties-that-increase-social-service-spending-experience-changes-in-violent-crime">Do counties that increase social service spending experience changes in violent crime?</h2>
-<div id="f7b66a20" class="cell" data-execution_count="16">
+<div id="d7c678a4" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">#remove the NaNs</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>plot_2 <span class="op">=</span> change_20_25[</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Social Spending Change"</span>, <span class="st">"Violent Crime Rate Change"</span>]].dropna()</span>
@@ -1402,7 +1402,7 @@ Directory exists: True</code></pre>
 </div>
 </div>
 </div>
-<div id="c4216d3c" class="cell" data-execution_count="17">
+<div id="56fed456" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">#calc correlation</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>change_20_25[<span class="st">"Social Spending Change"</span>].corr(</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    change_20_25[<span class="st">"Violent Crime Rate Change"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1414,7 +1414,7 @@ Directory exists: True</code></pre>
 </section>
 <section id="follow-up-question-are-counties-that-are-increasing-law-enforcement-spending-also-increasing-social-spending" class="level2">
 <h2 class="anchored" data-anchor-id="follow-up-question-are-counties-that-are-increasing-law-enforcement-spending-also-increasing-social-spending">Follow up question: Are counties that are increasing law enforcement spending also increasing social spending?</h2>
-<div id="120e5be8" class="cell" data-execution_count="18">
+<div id="725e9a84" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>change_20_25[<span class="st">"Law Enforcement Spending Change"</span>].corr(</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    change_20_25[<span class="st">"Social Spending Change"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
@@ -1425,7 +1425,7 @@ Directory exists: True</code></pre>
 </section>
 <section id="testing-statistical-significance" class="level2">
 <h2 class="anchored" data-anchor-id="testing-statistical-significance">Testing statistical significance</h2>
-<div id="86f94ec6" class="cell" data-execution_count="19">
+<div id="f7457a89" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">#construct multiple linear regression model</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#model_data = change_20_25[</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">#  ["Law Enforcement Spending Change",</span></span>
@@ -1442,7 +1442,7 @@ Directory exists: True</code></pre>
 </section>
 <section id="are-police-spending-and-social-spending-increased-proportionately" class="level2">
 <h2 class="anchored" data-anchor-id="are-police-spending-and-social-spending-increased-proportionately">Are police spending and social spending increased proportionately?</h2>
-<div id="a0c7f5f4" class="cell" data-execution_count="20">
+<div id="85817074" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">#look at 202 and 2025</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>spending_change <span class="op">=</span> county_data[</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    county_data[<span class="st">"Year"</span>].isin([<span class="dv">2020</span>, <span class="dv">2025</span>])].copy()</span>
@@ -1468,7 +1468,7 @@ Directory exists: True</code></pre>
 <span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>spending_change <span class="op">=</span> spending_change.reset_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="3e58c66f" class="cell" data-execution_count="21">
+<div id="1d280efd" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#avg spending growth</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Average police spending growth:"</span>,</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>      spending_change[<span class="st">"Police Growth (%)"</span>].mean())</span>
@@ -1480,7 +1480,7 @@ Directory exists: True</code></pre>
 Average social spending growth: 48.977942004799736</code></pre>
 </div>
 </div>
-<div id="262b0e6f" class="cell" data-execution_count="22">
+<div id="ebfabbb9" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">#try median too</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>spending_change[</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Police Growth (%)"</span>, <span class="st">"Social Growth (%)"</span>]].median()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1492,7 +1492,7 @@ dtype: float64</code></pre>
 </div>
 </div>
 <p>Social spending grew more than law enforcement spending between 2020 and 2025. Both the average and median calculations for growth show this, so I’m confident that outliers are not skewing this finding.</p>
-<div id="35fd0e93" class="cell" data-execution_count="23">
+<div id="0bc02b55" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co">#visualization of spending growth</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> spending_change[<span class="st">"Police Growth (%)"</span>]</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> spending_change[<span class="st">"Social Growth (%)"</span>]</span>
@@ -1514,7 +1514,7 @@ dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="2bb130d4" class="cell" data-execution_count="24">
+<div id="78f17b61" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co">#this kept failing </span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>

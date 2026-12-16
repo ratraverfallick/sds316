@@ -68,7 +68,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-5d41401ef833b0b861c06ae29d74e9e5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -279,7 +279,7 @@ div.csl-indent {
 <section id="location-of-cameras" class="level4">
 <h4 class="anchored" data-anchor-id="location-of-cameras">Location of Cameras</h4>
 <p>An analysis of where Flock cameras can be found showed they are located mostly in California and Texas, while the private operators are majority Lowe’s and The Home Depot.</p>
-<div id="2f9414c0" class="cell" data-execution_count="3">
+<div id="d293236e" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-stdout">
 <pre><code>         State  Flock Cameras
 4   California          15636
@@ -297,7 +297,7 @@ div.csl-indent {
 </div>
 </div>
 <p>I sorted the dataset in descending order of number of cameras and found the top three operators using <code>head(3)</code></p>
-<div id="6da4be6d" class="cell" data-execution_count="4">
+<div id="54ac63a9" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -312,7 +312,7 @@ div.csl-indent {
 <section id="immigration-population" class="level4">
 <h4 class="anchored" data-anchor-id="immigration-population">Immigration Population</h4>
 <p>First looking at the entire US, this regression plot shows the positive relationship between the amount of Flock cameras in a state and that states immigrate population share.</p>
-<div id="eadee390" class="cell" data-execution_count="5">
+<div id="c93c887d" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -322,13 +322,13 @@ div.csl-indent {
 </div>
 </div>
 <p>I then found the average share of total population per state in the United States.</p>
-<div id="4ef8a67c" class="cell" data-execution_count="6">
+<div id="5d723446" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-stdout">
 <pre><code>Average Immigrant Share of Population Per State: 10.413725490196079</code></pre>
 </div>
 </div>
 <p>Now we can see the immigrant share for each of the states with the most Flock cameras:</p>
-<div id="050e86e5" class="cell" data-execution_count="7">
+<div id="243aab5b" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-stdout">
 <pre><code>Immigrant Share of Total Population
 California: 27.6 %
@@ -339,7 +339,7 @@ Illinois: 15.4 %</code></pre>
 </div>
 </div>
 <p>California has a much larger share than the rest, just to be sure I want to check what state has the largest share by sorting the dataframe in descending order and only looking at the first observation.</p>
-<div id="5f55c1bc" class="cell" data-execution_count="8">
+<div id="92f40f42" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-stdout">
 <pre><code>The state with the largest immigrant population is: California</code></pre>
 </div>
@@ -353,7 +353,7 @@ Illinois: 15.4 %</code></pre>
 <section id="california" class="level3">
 <h3 class="anchored" data-anchor-id="california">California</h3>
 <p>This map shows the share of immigrants per county in California.</p>
-<div id="671f1c4a" class="cell" data-execution_count="9">
+<div id="e3c45e94" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -363,7 +363,7 @@ Illinois: 15.4 %</code></pre>
 </div>
 </div>
 <p>While this map shows the locations of all of the reported Flock Cameras in California as of November 2026.</p>
-<div id="b174f24d" class="cell" data-execution_count="10">
+<div id="182a6d86" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -380,15 +380,15 @@ Illinois: 15.4 %</code></pre>
 <section id="statistical-model" class="level3">
 <h3 class="anchored" data-anchor-id="statistical-model">Statistical Model</h3>
 <p>Following the map analysis of California, I wanted to see if this pattern stayed throughout the entire country. The scatterplot above showed the positive semi-linear relationship between the amount of Flock cameras a state has and what percentage of the states population are immigrants. I had to transform the y axis to the log scale in order to clean the graph so when making the linear regression model I also took the log scale of the y axis. This way the model represents the graph instead of the raw data.</p>
-<div id="d310483e" class="cell" data-execution_count="11">
+<div id="72070322" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-stdout">
 <pre><code>                                 OLS Regression Results                                
 =======================================================================================
 Dep. Variable:          Flock Cameras   R-squared (uncentered):                   0.766
 Model:                            OLS   Adj. R-squared (uncentered):              0.762
 Method:                 Least Squares   F-statistic:                              163.9
-Date:                Sun, 13 Dec 2026   Prob (F-statistic):                    2.11e-17
-Time:                        19:44:24   Log-Likelihood:                         -133.00
+Date:                Wed, 16 Dec 2026   Prob (F-statistic):                    2.11e-17
+Time:                        19:42:53   Log-Likelihood:                         -133.00
 No. Observations:                  51   AIC:                                      268.0
 Df Residuals:                      50   BIC:                                      269.9
 Df Model:                           1                                                  

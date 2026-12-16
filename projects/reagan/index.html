@@ -103,7 +103,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-5d41401ef833b0b861c06ae29d74e9e5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -326,13 +326,13 @@ div.csl-indent {
 <section id="exploratory-data-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h3>
 <p>My initial exploration began with the future orientation dataset. I wanted to understand whether participants regularly thought about their futures and whether their responses changed across interviews. I examined the question asking whether participants thought about how things might be in the future. The most common response was generally “Always true” across the first five interview waves, although “Often true” was slightly more common in the second interview. Since the responses did not show a particularly dramatic change, I decided to focus more closely on educational aspirations and expectations.</p>
-<div id="d5a41f98" class="cell" data-execution_count="1">
+<div id="5e14045d" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pyprojroot <span class="im">import</span> here <span class="co"># this helps us navigate tricky path stuff between local runs and quarto builds</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="15df4fec" class="cell" data-execution_count="2">
+<div id="35789f0d" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the data using here() with the path from the project root</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>file_path_perceptions_success <span class="op">=</span> here(<span class="st">"projects/reagan/ICPSR_36800/DS0040/36800-0040-Data.tsv"</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>file_path_procedural_justice <span class="op">=</span> here(<span class="st">"projects/reagan/ICPSR_36800/DS0042/36800-0042-Data.tsv"</span>)</span>
@@ -344,7 +344,7 @@ div.csl-indent {
 </div>
 <section id="eda-1-educational-aspirations-over-time" class="level4">
 <h4 class="anchored" data-anchor-id="eda-1-educational-aspirations-over-time">EDA 1: Educational Aspirations Over Time</h4>
-<div id="af7d9190" class="cell" data-execution_count="3">
+<div id="b2b66a8e" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -360,11 +360,11 @@ Follow-up valid responses: 1177
 Follow-up missing responses: 177</code></pre>
 </div>
 </div>
-<p>::: {#d7f80807 .cell execution_count=4}</p>
+<p>::: {#44d00aed .cell execution_count=4}</p>
 <p>::: {.cell-output .cell-output-stdout} ``` Numberof participants per response: S0SCH46 4 633 2 385 3 184 5 133 1 16 -9 3 Name: count, dtype: int64</p>
 <p>Percentageof participants per response: S0SCH46 4 46.75 2 28.43 3 13.59 5 9.82 1 1.18 -9 0.22 Name: count, dtype: float64 Numberof participants per response: S9SCH_SCH46 4 456 3 333 2 250 -201 175 5 104 1 34 -9 2 Name: count, dtype: int64</p>
 <p>Percentageof participants per response: S9SCH_SCH46 4 33.68 3 24.59 2 18.46 -201 12.92 5 7.68 1 2.51 -9 0.15 Name: count, dtype: float64 ``` ::: :::</p>
-<div id="23812df0" class="cell" data-execution_count="5">
+<div id="b1177822" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How far they think they will go first interview</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Count each response</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>response_counts <span class="op">=</span> motivation_succeed[<span class="st">'S0SCH47'</span>].value_counts()</span>
@@ -442,7 +442,7 @@ Name: count, dtype: float64</code></pre>
 </section>
 <section id="eda-2-participants-perceptions-of-opportunities-and-barries-to-success" class="level4">
 <h4 class="anchored" data-anchor-id="eda-2-participants-perceptions-of-opportunities-and-barries-to-success">EDA 2: Participants perceptions of opportunities and barries to success</h4>
-<div id="1ec8f5d8" class="cell" data-execution_count="6">
+<div id="ea044251" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -453,7 +453,7 @@ Name: count, dtype: float64</code></pre>
 </div>
 </div>
 <p>This made me curious as to how these responses changed by the last interview.</p>
-<div id="8a2219f2" class="cell" data-execution_count="7">
+<div id="8974f3a7" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -468,7 +468,7 @@ Name: count, dtype: float64</code></pre>
 </section>
 <section id="eda-4-feeling-heard-by-police-and-judges" class="level4">
 <h4 class="anchored" data-anchor-id="eda-4-feeling-heard-by-police-and-judges">EDA 4: Feeling heard by police and judges</h4>
-<div id="420ce46b" class="cell" data-execution_count="8">
+<div id="00031e47" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -486,7 +486,7 @@ Name: count, dtype: float64</code></pre>
 <section id="result-1-educational-asirations-did-not-always-match-expections" class="level3">
 <h3 class="anchored" data-anchor-id="result-1-educational-asirations-did-not-always-match-expections">Result 1: Educational asirations did not always match expections</h3>
 <p>What participants wanted to achieve compared with what they thought they would achieve.</p>
-<div id="7f745ef0" class="cell" data-execution_count="9">
+<div id="628ac5da" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -502,7 +502,7 @@ Name: count, dtype: float64</code></pre>
 </section>
 <section id="result-2-percepstions-of-success-and-educational-expectations" class="level3">
 <h3 class="anchored" data-anchor-id="result-2-percepstions-of-success-and-educational-expectations">Result 2: Percepstions of Success and Educational Expectations</h3>
-<div id="060b2c4c" class="cell" data-execution_count="10">
+<div id="1005ac53" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -518,7 +518,7 @@ Name: count, dtype: float64</code></pre>
 </section>
 <section id="result-3-young-people-either-felt-their-entire-story-was-heard-or-none-at-all" class="level3">
 <h3 class="anchored" data-anchor-id="result-3-young-people-either-felt-their-entire-story-was-heard-or-none-at-all">Result 3: Young people either felt their entire story was heard or none at all</h3>
-<div id="01ac7c02" class="cell" data-execution_count="11">
+<div id="66c14be8" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">

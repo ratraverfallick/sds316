@@ -103,7 +103,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7914cb49834bedee88a1ff8a981ab387.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-5d41401ef833b0b861c06ae29d74e9e5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -329,7 +329,7 @@ div.csl-indent {
 <section id="number-of-facilities" class="level3">
 <h3 class="anchored" data-anchor-id="number-of-facilities">Number of Facilities</h3>
 <p><em>I wanted to see how many facilities the dataset spanned, just to get more context about how the data was structured</em>.</p>
-<div id="da93c672" class="cell" data-execution_count="2">
+<div id="6f0ac87f" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-stdout">
 <pre><code>107
 Current Facility
@@ -364,7 +364,7 @@ Length: 107, dtype: int64</code></pre>
 <section id="race" class="level3">
 <h3 class="anchored" data-anchor-id="race">Race</h3>
 <p>In the data’s codebook, the races had been abbreviated: W for white, B for Black, A for Asian, H for Hispanic, I for Indian, O for Other, U for Unidentified.</p>
-<div id="3713cc8d" class="cell" data-execution_count="3">
+<div id="e541e250" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -377,7 +377,7 @@ Length: 107, dtype: int64</code></pre>
 <section id="drug-convictions" class="level3">
 <h3 class="anchored" data-anchor-id="drug-convictions">Drug Convictions</h3>
 <p><em>looking for sub(substances), drug(drug), cs(controlled substances), cocaine, and meth</em>.</p>
-<div id="fd0ea280" class="cell" data-execution_count="4">
+<div id="07851e79" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>14.745857905082843</code></pre>
 </div>
@@ -390,7 +390,7 @@ Length: 107, dtype: int64</code></pre>
 </section>
 <section id="result-1-racial-breakdown-as-compared-to-the-texas-population" class="level2">
 <h2 class="anchored" data-anchor-id="result-1-racial-breakdown-as-compared-to-the-texas-population">Result 1: Racial Breakdown as Compared to the Texas Population</h2>
-<div id="e5534b68" class="cell" data-execution_count="5">
+<div id="ac538fb9" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>count_white <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'W'</span>]) </span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>count_black <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'B'</span>])</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>count_asian <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'A'</span>])</span>
@@ -427,7 +427,7 @@ Percentage of Native people:  0.04703734905925302</code></pre>
 </section>
 <section id="result-2-racial-breakdown-of-drug-related-charges-as-compared-to-the-rest-of-the-incarcerated-population" class="level2">
 <h2 class="anchored" data-anchor-id="result-2-racial-breakdown-of-drug-related-charges-as-compared-to-the-rest-of-the-incarcerated-population">Result 2: Racial Breakdown of Drug-Related Charges as Compared to the Rest of the Incarcerated Population</h2>
-<div id="8a0fb12c" class="cell" data-execution_count="6">
+<div id="67f64a68" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#racial breakdown of drug conviction subset</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>count_white2 <span class="op">=</span> <span class="bu">len</span>(drug_df[drug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'W'</span>]) </span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>count_black2 <span class="op">=</span> <span class="bu">len</span>(drug_df[drug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'B'</span>])</span>
